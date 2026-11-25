@@ -8,9 +8,10 @@ import UpgradeCard from "@/components/UpgradeCard"
 interface UpgradeListProps {
     upgrades: Upgrade[],
     player: Player,
+    buyCount: number,
 }
 
-const UpgradeList = ({upgrades, player}: UpgradeListProps) => {
+const UpgradeList = ({upgrades, player, buyCount}: UpgradeListProps) => {
     // function to get a particular upgrade from a player's list of upgrades
     const findUpgrade = (id: number) => {
         // search for upgrade
@@ -37,8 +38,9 @@ const UpgradeList = ({upgrades, player}: UpgradeListProps) => {
                 <UpgradeCard 
                     key={upgrade.id}
                     upgrade={upgrade}
-                    playerCurrency={player.baseCurrency}
                     playerUpgrade={findUpgrade(upgrade.id)}
+                    buyCount={buyCount}
+                    playerCurrency={player.baseCurrency}
                 />
             ))}
         </View>

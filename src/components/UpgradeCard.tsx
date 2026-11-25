@@ -1,36 +1,44 @@
-"use client"
-import { useState } from "react";
+// "use client"
+// import { useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
 import { Upgrade } from "@/data/Upgrade";
 import { OwnedUpgrade} from "@/data/Player"
 
 interface UpgradeCardProps {
     upgrade: Upgrade,
-    playerCurrency: number,
     playerUpgrade: OwnedUpgrade,
+    buyCount: number,
+    playerCurrency: number,
 }
 
-const UpgradeCard = ({upgrade, playerCurrency, playerUpgrade}: UpgradeCardProps) => {
-    // use states
-    const [buyCount, setBuyCount] = useState(1);
-    const handleReduceBuyCount = () => {
-        const newBuyCount = buyCount - 1;
-        if (newBuyCount > 0) {
-            setBuyCount(newBuyCount)
-        }
-    }
-    const handleIncreaseBuyCount = () => {
-        const newBuyCount = buyCount + 1;
-        if ((upgrade.cost * newBuyCount) <= playerCurrency) {
-            setBuyCount(newBuyCount);
-        }
-    }
-    const handleMaxBuyCount = () => {
-        const newBuyCount = Math.floor(playerCurrency / upgrade.cost);
-        if (newBuyCount >= 1) {
-            setBuyCount(newBuyCount);
-        }
-    }
+const UpgradeCard = ({upgrade, playerUpgrade, buyCount, playerCurrency}: UpgradeCardProps) => {
+    
+    // get the max ammount of this upgrade that can possibly be bought
+    const maxBuyCount = () => {
+        return playerCurrency / upgrade.cost;
+    };
+    // gets the true buy count, since -1 is used to represent max
+    const trueBuyCount = () => {
+        // check if buy count is -1
+        if (buyCount == -1) {
+            // store the max amount buyable rounded down
+            const maxBuyable = Math.floor(maxBuyCount());
+            // return the max amount buyable, or 1, whichever is greater
+            return Math.max(maxBuyable, 1);
+        };
+        // return the buy count since it was not max
+        return buyCount;
+    };
+    // handles setting the text styling for the buy button
+    const handleBuyButtonTextStyle = () => {
+        // check if the cost is affordable
+        if (trueBuyCount() <= maxBuyCount()) {
+            // return buy button text styling
+            return styles.buyButtonText;
+        };
+        // return the buy button text styling and the too expensive color styling
+        return {...styles.buyButtonText, ...styles.TooExpensiveColor};
+    };
 
     return (
         <View style={styles.upgradeCard}>
@@ -52,35 +60,14 @@ const UpgradeCard = ({upgrade, playerCurrency, playerUpgrade}: UpgradeCardProps)
             </View>
             <View style={styles.buySection}>
                 <Text>
-                    Buy:
+                    buy x{trueBuyCount()}:
                 </Text>
-                <View style={styles.buyAmountOptions}>
-                    <button 
-                        onClick={handleReduceBuyCount}
-                        style={styles.buyAmountButton}
-                    >
-                        -
-                    </button>
-                    <Text style={styles.buyAmountText}>
-                        {buyCount}
-                    </Text>
-                    <button 
-                        onClick={handleIncreaseBuyCount}
-                        style={styles.buyAmountButton}
-                    >
-                        +
-                    </button>
-                    <button 
-                        onClick={handleMaxBuyCount}
-                        style={styles.buyAmountButton}
-                    >
-                        max
-                    </button>
-                </View>
                 <button
-                    style={styles.buyConfirmButton}
+                    style={styles.buyButton}
                 >
-                    Buy for ${buyCount * upgrade.cost}
+                    <Text style={handleBuyButtonTextStyle()}>
+                        cost: ${trueBuyCount() * upgrade.cost}
+                    </Text>
                 </button>
             </View>
         </View>
@@ -110,20 +97,14 @@ const styles = StyleSheet.create({
         backgroundColor: "#00ffb7",
         padding: 10,
     },
-    buyAmountOptions: {
-        flexDirection: "row",
-        backgroundColor: "#00ff59",
-        padding: 2,
+    buyButton: {
+        backgroundColor: "#00a5b4",
     },
-    buyAmountText: {
-        flexGrow: 1,
-        textAlign: "center",
+    buyButtonText: {
+        color: "#000000",
     },
-    buyAmountButton: {
-
-    },
-    buyConfirmButton: {
-
+    TooExpensiveColor: {
+        color: "#ff0000",
     }
 });
 
