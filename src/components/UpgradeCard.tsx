@@ -54,7 +54,7 @@ const UpgradeCard = ({upgrade, playerCurrency, playerUpgrade}: UpgradeCardProps)
                 <Text>
                     Buy:
                 </Text>
-                <View style={styles.buyAmmountOptions}>
+                <View style={styles.buyAmountOptions}>
                     <button 
                         onClick={handleReduceBuyCount}
                         style={styles.buyAmountButton}
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#00ffb7",
         padding: 10,
     },
-    buyAmmountOptions: {
+    buyAmountOptions: {
         flexDirection: "row",
         backgroundColor: "#00ff59",
         padding: 2,
