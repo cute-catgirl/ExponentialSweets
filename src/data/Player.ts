@@ -18,7 +18,8 @@ export interface Player {
 export const players: Player[] = [
     {
         id: 0,
-        baseCurrency: 500,
+        // baseCurrency: 500,
+        baseCurrency: 525,
         prestigeLevel: 0,
         prestiguePoints: 0,
         upgrades: [
@@ -32,6 +33,11 @@ export const players: Player[] = [
                 amountOwned: 1,
                 prestigueBoost: 0,
             },
+            {
+                id: 2,
+                amountOwned: 0,
+                prestigueBoost: 0,
+            }
         ],
     },
 ]
