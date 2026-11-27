@@ -1,26 +1,25 @@
 // "use client"
-// import { useState } from "react";
-import { OwnedUpgrade } from "@/data/Player";
 import { Upgrade } from "@/data/Upgrade";
+import { useGameState } from "@/gameState";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 interface UpgradeCardProps {
   upgrade: Upgrade;
-  playerUpgrade: OwnedUpgrade;
   buyCount: number;
-  playerCurrency: number;
 }
 
-const UpgradeCard = ({
-  upgrade,
-  playerUpgrade,
-  buyCount,
-  playerCurrency,
-}: UpgradeCardProps) => {
+const UpgradeCard = ({ upgrade, buyCount }: UpgradeCardProps) => {
+  const candy: number = useGameState((s) => s.candy);
+  const upgradesOwned: Record<number, number> = useGameState(
+    (s) => s.upgradesOwned,
+  );
+  const amountOwned = upgradesOwned[upgrade.id] ?? 0;
+
   // get the max ammount of this upgrade that can possibly be bought
   const maxBuyCount = () => {
-    return playerCurrency / upgrade.cost;
+    return candy / upgrade.cost;
   };
+
   // gets the true buy count, since -1 is used to represent max
   const trueBuyCount = () => {
     // check if buy count is -1
@@ -33,6 +32,7 @@ const UpgradeCard = ({
     // return the buy count since it was not max
     return buyCount;
   };
+
   // handles setting the text styling for the buy button
   const handleBuyButtonTextStyle = () => {
     // check if the cost is affordable
@@ -48,13 +48,11 @@ const UpgradeCard = ({
     <View style={styles.upgradeCard}>
       <View style={styles.upgradeHeader}>
         <Text>{upgrade.name}</Text>
-        <Text>(x{playerUpgrade.amountOwned})</Text>
+        <Text>(x{amountOwned})</Text>
       </View>
       <View style={styles.upgradeDetails}>
         <Text>per stack: +${upgrade.baseEffect}/sec</Text>
-        <Text>
-          current impact: +${playerUpgrade.amountOwned * upgrade.baseEffect}/sec
-        </Text>
+        <Text>current impact: +${amountOwned * upgrade.baseEffect}/sec</Text>
       </View>
       <View style={styles.buySection}>
         <Text>buy x{trueBuyCount()}:</Text>

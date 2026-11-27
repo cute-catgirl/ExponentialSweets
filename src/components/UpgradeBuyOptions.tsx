@@ -30,19 +30,41 @@ const UpgradeBuyOptions = ({
 
   return (
     <View style={styles.buyAmountCard}>
-      {/* simply here to display the buy count while testing */}
-      <Text>{curBuyCount}</Text>
-      <Pressable onPress={handleBuy1} style={styles.buyAmountButton}>
-        <Text>x1</Text>
+      <Pressable
+        onPress={handleBuy1}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount == 1 ? styles.buttonSelected : undefined,
+        ]}
+      >
+        <Text style={styles.centerText}>x1</Text>
       </Pressable>
-      <Pressable onPress={handleBuy5} style={styles.buyAmountButton}>
-        <Text>x5</Text>
+      <Pressable
+        onPress={handleBuy5}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount == 5 ? styles.buttonSelected : undefined,
+        ]}
+      >
+        <Text style={styles.centerText}>x5</Text>
       </Pressable>
-      <Pressable onPress={handleBuy10} style={styles.buyAmountButton}>
-        <Text>x10</Text>
+      <Pressable
+        onPress={handleBuy10}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount == 10 ? styles.buttonSelected : undefined,
+        ]}
+      >
+        <Text style={styles.centerText}>x10</Text>
       </Pressable>
-      <Pressable onPress={handleBuyMax} style={styles.buyAmountButton}>
-        <Text>max</Text>
+      <Pressable
+        onPress={handleBuyMax}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount == -1 ? styles.buttonSelected : undefined,
+        ]}
+      >
+        <Text style={styles.centerText}>max</Text>
       </Pressable>
     </View>
   );
@@ -51,10 +73,24 @@ const UpgradeBuyOptions = ({
 const styles = StyleSheet.create({
   buyAmountCard: {
     flexDirection: "row",
-    backgroundColor: "#00ff59",
     padding: 2,
+    gap: 2,
   },
-  buyAmountButton: {},
+  buyAmountButton: {
+    margin: 2,
+    padding: 8,
+    width: 44,
+    backgroundColor: "#cccccc",
+    borderRadius: 8,
+    aspectRatio: 1,
+    justifyContent: "center",
+  },
+  buttonSelected: {
+    backgroundColor: "#7d97ff",
+  },
+  centerText: {
+    textAlign: "center",
+  },
 });
 
 export default UpgradeBuyOptions;
