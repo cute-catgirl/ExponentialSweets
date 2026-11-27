@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
 import UpgradeTest from "@/components/UpgradeTest";
+import { StyleSheet, View } from "react-native";
 
 export default function Index() {
   return (
