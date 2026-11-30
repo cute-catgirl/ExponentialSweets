@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+// Interface for the game state
 interface GameState {
   upgradesOwned: Record<string, number>;
   storedResources: Record<string, number>;
@@ -9,11 +10,11 @@ interface GameState {
   setBuildingTimer: (buildingId: string, amount: number) => void;
 }
 
+// Zustand store for the game state
 export const useGameState = create<GameState>()((set) => ({
-  upgradesOwned: {},
-  storedResources: {},
-  buildingTimers: {},
-  buildingProgress: {},
+  upgradesOwned: {}, // e.g. {upgradeName: 3}
+  storedResources: {}, // e.g. {syrup: 30}
+  buildingTimers: {}, // e.g. {boiler: 1500}
   addResource: (resourceId: string, amount: number) =>
     set((state) => ({
       storedResources: {
