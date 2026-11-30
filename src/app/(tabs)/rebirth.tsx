@@ -1,11 +1,9 @@
-import { StyleSheet, Text, View } from "react-native";
-import UpgradeTest from "@/components/UpgradeTest";
+import { StyleSheet, View } from "react-native";
 
-export default function Index() {
+export default function Rebirth() {
   return (
     <View style={styles.container}>
       {/* <Text>Edit src/app/index.tsx to edit this screen.</Text> */}
-      <UpgradeTest />
     </View>
   );
 }

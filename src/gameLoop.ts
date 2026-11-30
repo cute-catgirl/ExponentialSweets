@@ -1,0 +1,66 @@
+import { buildings } from "./data/Building";
+import { useGameState } from "./gameState";
+
+let previous: number;
+let request: number;
+
+// Start the game loop
+export function startGameLoop() {
+  request = requestAnimationFrame(tick);
+}
+
+// Stop the game loop
+export function stopGameLoop() {
+  if (request) {
+    cancelAnimationFrame(request);
+  }
+}
+
+// Calculates delta and runs the game loop every tick
+function tick(timestamp: number) {
+  if (previous !== undefined) {
+    const delta = (timestamp - previous) / 1000;
+    gameLoop(delta);
+  }
+  previous = timestamp;
+  request = requestAnimationFrame(tick);
+}
+
+// GAME LOOP
+// This will run every tick; delta is the amount of time since the previous tick, in seconds
+function gameLoop(delta: number) {
+  const deltaMs = delta * 1000; // delta in milliseconds
+  const game = useGameState.getState(); // access the game state
+  // Process each building
+  for (const building of buildings) {
+    // Don't increase the timer if we don't have enough resources
+    if (building.takes) {
+      if (
+        (game.storedResources[building.takes.resourceId] ?? 0) <
+        building.takes.amount
+      ) {
+        continue;
+      }
+    }
+    // Increase the building timer
+    game.setBuildingTimer(
+      building.id,
+      (game.buildingTimers[building.id] || 0) + deltaMs,
+    );
+    // If the timer is higher than the time interval of the building...
+    if (game.buildingTimers[building.id] >= building.baseTime) {
+      // Remove resources the building takes
+      if (building.takes) {
+        game.removeResource(building.takes.resourceId, building.takes.amount);
+      }
+      // Add resources the building gives
+      game.addResource(building.gives.resourceId, building.gives.amount);
+      // And reset the timer!
+      // (we subtract instead of setting to 0 to guarantee no time is lost)
+      game.setBuildingTimer(
+        building.id,
+        game.buildingTimers[building.id] - building.baseTime,
+      );
+    }
+  }
+}
