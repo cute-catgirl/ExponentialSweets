@@ -28,5 +28,5 @@ function tick(timestamp: number) {
 // So for example, game.addCandy(3 * delta) will add 3 candy/second
 function gameLoop(delta: number) {
   const game = useGameState.getState();
-  game.addResource(1, delta);
+  game.addResource("syrup", delta);
 }

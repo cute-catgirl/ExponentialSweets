@@ -3,7 +3,7 @@ import { useGameState } from "@/gameState";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
-  const candy: number = useGameState((s) => s.storedResources[1]);
+  const candy: number = useGameState((s) => s.storedResources["syrup"]);
   return (
     <View style={styles.container}>
       <Text>{Math.floor(candy)}</Text>

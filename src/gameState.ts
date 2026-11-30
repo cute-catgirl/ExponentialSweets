@@ -1,17 +1,17 @@
 import { create } from "zustand";
 
 interface GameState {
-  upgradesOwned: Record<number, number>;
-  storedResources: Record<number, number>;
-  addResource: (resourceId: number, amount: number) => void;
+  upgradesOwned: Record<string, number>;
+  storedResources: Record<string, number>;
+  addResource: (resourceId: string, amount: number) => void;
 }
 
 export const useGameState = create<GameState>()((set) => ({
   upgradesOwned: {},
   storedResources: {
-    1: 1,
+    syrup: 100,
   },
-  addResource: (resourceId: number, amount: number) =>
+  addResource: (resourceId: string, amount: number) =>
     set((state) => ({
       storedResources: {
         ...state.storedResources,

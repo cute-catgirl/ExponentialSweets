@@ -1,21 +1,21 @@
 // interface for building data
 export interface Building {
-  id: number;
+  id: string;
   name: string;
   color: string;
-  takes?: number;
+  takes?: string;
   baseResourcesConverted: number;
-  gives: number;
+  gives: string;
 }
 
 // list of buildings
 export const buildings: Building[] = [
   {
-    id: 1,
+    id: "boiler",
     name: "Boiler",
     color: "yellow",
-    takes: 1,
+    takes: "syrup",
     baseResourcesConverted: 1,
-    gives: 2,
+    gives: "boiling_syrup",
   },
 ];

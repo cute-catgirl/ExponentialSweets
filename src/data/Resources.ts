@@ -1,17 +1,17 @@
 // interface for resource data
 export interface Resource {
-  id: number;
+  id: string;
   name: string;
 }
 
 // list of resources
 export const resources: Resource[] = [
   {
-    id: 1,
+    id: "syrup",
     name: "Syrup",
   },
   {
-    id: 2,
+    id: "boiling_syrup",
     name: "Boiling Syrup",
   },
 ];

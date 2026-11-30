@@ -1,6 +1,6 @@
 // interface for upgrade data
 export interface Upgrade {
-  id: number;
+  id: string;
   name: String;
   cost: number;
   baseEffect: number;
@@ -9,19 +9,19 @@ export interface Upgrade {
 // list of upgrades
 export const upgrades: Upgrade[] = [
   {
-    id: 0,
+    id: "upgrade1",
     name: "Low Upgrade",
     cost: 10,
     baseEffect: 1,
   },
   {
-    id: 1,
+    id: "upgrade2",
     name: "Medium Upgrade",
     cost: 100,
     baseEffect: 10,
   },
   {
-    id: 2,
+    id: "upgrade3",
     name: "High Upgrade",
     cost: 1000,
     baseEffect: 50,
