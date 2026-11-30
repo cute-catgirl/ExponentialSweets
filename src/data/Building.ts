@@ -3,9 +3,15 @@ export interface Building {
   id: string;
   name: string;
   color: string;
-  takes?: string;
-  baseResourcesConverted: number;
-  gives: string;
+  baseTime: number; // milliseconds
+  takes?: {
+    resourceId: string;
+    amount: number;
+  };
+  gives: {
+    resourceId: string;
+    amount: number;
+  };
 }
 
 // list of buildings
@@ -14,16 +20,28 @@ export const buildings: Building[] = [
     id: "boiler",
     name: "Boiler",
     color: "yellow",
-    takes: "syrup",
-    baseResourcesConverted: 1,
-    gives: "boiling_syrup",
+    baseTime: 5000,
+    takes: {
+      resourceId: "syrup",
+      amount: 2,
+    },
+    gives: {
+      resourceId: "boiling_syrup",
+      amount: 1,
+    },
   },
   {
     id: "flavor_adder",
     name: "Flavor Adder",
     color: "yellow",
-    takes: "boiling_syrup",
-    baseResourcesConverted: 4,
-    gives: "flavored_syrup",
+    baseTime: 10000,
+    takes: {
+      resourceId: "boiling_syrup",
+      amount: 1,
+    },
+    gives: {
+      resourceId: "flavored_syrup",
+      amount: 1,
+    },
   },
 ];

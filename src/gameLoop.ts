@@ -25,23 +25,31 @@ function tick(timestamp: number) {
 
 // GAME LOOP
 // This will run every tick; delta is the amount of time since the previous tick, in seconds
-// So for example, game.addCandy(3 * delta) will add 3 candy/second
 function gameLoop(delta: number) {
+  const deltaMs = delta * 1000;
   const game = useGameState.getState();
   // Process each building
-  for (let building of buildings) {
-    if (!building.takes) {
-      game.addResource(building.gives, 1 * delta);
-      continue;
+  for (const building of buildings) {
+    if (building.takes) {
+      if (
+        (game.storedResources[building.takes.resourceId] ?? 0) <
+        building.takes.amount
+      ) {
+        continue;
+      }
     }
-    if (
-      game.storedResources[building.takes] >=
-      building.baseResourcesConverted * delta
-    ) {
-      game.removeResource(building.takes, 1 * delta);
-      game.addResource(
-        building.gives,
-        (1 / building.baseResourcesConverted) * delta,
+    game.setBuildingTimer(
+      building.id,
+      (game.buildingTimers[building.id] || 0) + deltaMs,
+    );
+    if (game.buildingTimers[building.id] >= building.baseTime) {
+      if (building.takes) {
+        game.removeResource(building.takes.resourceId, building.takes.amount);
+      }
+      game.addResource(building.gives.resourceId, building.gives.amount);
+      game.setBuildingTimer(
+        building.id,
+        game.buildingTimers[building.id] - building.baseTime,
       );
     }
   }
