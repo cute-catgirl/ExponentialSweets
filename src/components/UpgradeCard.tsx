@@ -9,7 +9,7 @@ interface UpgradeCardProps {
 }
 
 const UpgradeCard = ({ upgrade, buyCount }: UpgradeCardProps) => {
-  const candy: number = useGameState((s) => s.candy);
+  const candy: number = useGameState((s) => s.storedResources)[1];
   const upgradesOwned: Record<number, number> = useGameState(
     (s) => s.upgradesOwned,
   );

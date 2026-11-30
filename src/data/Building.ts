@@ -4,6 +4,7 @@ export interface Building {
   name: string;
   color: string;
   takes?: number;
+  baseResourcesConverted: number;
   gives: number;
 }
 
@@ -14,6 +15,7 @@ export const buildings: Building[] = [
     name: "Boiler",
     color: "yellow",
     takes: 1,
+    baseResourcesConverted: 1,
     gives: 2,
   },
 ];

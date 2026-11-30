@@ -1,9 +1,12 @@
 import BuildingList from "@/components/BuildingList";
+import { useGameState } from "@/gameState";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
+  const candy: number = useGameState((s) => s.storedResources[1]);
   return (
     <View style={styles.container}>
+      <Text>{Math.floor(candy)}</Text>
       <Pressable style={styles.bigButton}>
         <Text style={styles.bigButtonText}>+1</Text>
       </Pressable>
