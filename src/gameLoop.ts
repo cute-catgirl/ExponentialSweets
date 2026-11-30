@@ -1,3 +1,4 @@
+import { buildings } from "./data/Building";
 import { useGameState } from "./gameState";
 
 let previous: number;
@@ -14,11 +15,10 @@ export function stopGameLoop() {
 }
 
 function tick(timestamp: number) {
-  if (previous == undefined) {
-    previous = timestamp;
+  if (previous !== undefined) {
+    const delta = (timestamp - previous) / 1000;
+    gameLoop(delta);
   }
-  const delta = (timestamp - previous) / 1000;
-  gameLoop(delta);
   previous = timestamp;
   request = requestAnimationFrame(tick);
 }
@@ -28,5 +28,21 @@ function tick(timestamp: number) {
 // So for example, game.addCandy(3 * delta) will add 3 candy/second
 function gameLoop(delta: number) {
   const game = useGameState.getState();
-  game.addResource("syrup", delta);
+  // Process each building
+  for (let building of buildings) {
+    if (!building.takes) {
+      game.addResource(building.gives, 1 * delta);
+      continue;
+    }
+    if (
+      game.storedResources[building.takes] >=
+      building.baseResourcesConverted * delta
+    ) {
+      game.removeResource(building.takes, 1 * delta);
+      game.addResource(
+        building.gives,
+        (1 / building.baseResourcesConverted) * delta,
+      );
+    }
+  }
 }

@@ -1,16 +1,26 @@
-import BuildingList from "@/components/BuildingList";
 import { useGameState } from "@/gameState";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
-  const candy: number = useGameState((s) => s.storedResources["syrup"]);
+  const game = useGameState();
   return (
     <View style={styles.container}>
-      <Text>{Math.floor(candy)}</Text>
-      <Pressable style={styles.bigButton}>
-        <Text style={styles.bigButtonText}>+1</Text>
+      <Pressable
+        style={styles.bigButton}
+        onPress={() => {
+          game.addResource("syrup", 1);
+        }}
+      >
+        <Text style={styles.bigButtonText}>+1 Syrup</Text>
       </Pressable>
-      <BuildingList></BuildingList>
+      <Text>{(game.storedResources["syrup"] || 0).toFixed(2)} syrup</Text>
+      <Text>
+        {(game.storedResources["boiling_syrup"] || 0).toFixed(2)} boiling syrup
+      </Text>
+      <Text>
+        {(game.storedResources["flavored_syrup"] || 0).toFixed(2)} flavored
+        syrup
+      </Text>
     </View>
   );
 }
@@ -25,7 +35,7 @@ const styles = StyleSheet.create({
     backgroundColor: "blue",
     alignItems: "center",
     justifyContent: "center",
-    padding: 8,
+    padding: 4,
     width: "90%",
     borderRadius: 16,
     marginBottom: 8,

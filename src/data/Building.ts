@@ -18,4 +18,12 @@ export const buildings: Building[] = [
     baseResourcesConverted: 1,
     gives: "boiling_syrup",
   },
+  {
+    id: "flavor_adder",
+    name: "Flavor Adder",
+    color: "yellow",
+    takes: "boiling_syrup",
+    baseResourcesConverted: 4,
+    gives: "flavored_syrup",
+  },
 ];
