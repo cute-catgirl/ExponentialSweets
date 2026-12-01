@@ -19,7 +19,7 @@ export const buildings: Building[] = [
   {
     id: "boiler",
     name: "Boiler",
-    color: "yellow",
+    color: "orange",
     baseTime: 5000,
     takes: {
       resourceId: "syrup",
@@ -33,7 +33,7 @@ export const buildings: Building[] = [
   {
     id: "flavor_adder",
     name: "Flavor Adder",
-    color: "yellow",
+    color: "pink",
     baseTime: 10000,
     takes: {
       resourceId: "boiling_syrup",

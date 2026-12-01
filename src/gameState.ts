@@ -13,7 +13,9 @@ interface GameState {
 // Zustand store for the game state
 export const useGameState = create<GameState>()((set) => ({
   upgradesOwned: {}, // e.g. {upgradeName: 3}
-  storedResources: {}, // e.g. {syrup: 30}
+  storedResources: {
+    syrup: 30,
+  }, // e.g. {syrup: 30}
   buildingTimers: {}, // e.g. {boiler: 1500}
   addResource: (resourceId: string, amount: number) =>
     set((state) => ({
