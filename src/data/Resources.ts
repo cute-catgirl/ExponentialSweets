@@ -4,12 +4,17 @@ export interface Resource {
   name: string;
 }
 
+// get a resource buy an id
 export function getResourceById(id: string) {
   return resources.find((resource) => resource.id === id);
 }
 
 // list of resources
 export const resources: Resource[] = [
+  {
+    id: "candy",
+    name: "Candy",
+  },
   {
     id: "syrup",
     name: "Syrup",
