@@ -2,32 +2,37 @@
 export interface UpgradeType {
   id: string;
   name: string;
+  description: string;
   effect: () => string;
-};
+}
 // list of upgrade tpyes
 export const upgradeTypes: UpgradeType[] = [
   {
     id: "reduceTime",
-    name: "Reduce Convertion Time",
+    name: "Reduce Conversion Time",
+    description: "Reduce {building} conversion time by {amount}",
     effect: () => "TEST",
+
     // reduces BUILDING convert time 5%
   },
   {
     id: "reduceCost",
-    name: "Reduce Convertion Cost",
+    name: "Reduce Conversion Cost",
+    description: "Reduce {building} conversion cost by {amount}",
     effect: () => "TEST",
   },
   {
-    id: "IncreaseOutput",
-    name: "Increase Convertion Output",
+    id: "increaseOutput",
+    name: "Increase Conversion Output",
+    description: "Increase {building} conversion output by {amount}",
     effect: () => "TEST",
   },
 ];
 
 // get an upgrade type buy an id
-export function getUpgradeById(id: string) {
+export function getUpgradeTypeById(id: string) {
   return upgradeTypes.find((upgradeType) => upgradeType.id === id);
-};
+}
 
 // interface for upgrade data
 export interface Upgrade {
@@ -40,7 +45,7 @@ export interface Upgrade {
     amount: number;
   };
   upgradeEffect: number;
-};
+}
 
 // list of upgrades
 export const upgrades: Upgrade[] = [

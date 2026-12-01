@@ -14,6 +14,11 @@ export interface Building {
   };
 }
 
+// get a building buy an id
+export function getBuildingById(id: string) {
+  return buildings.find((building) => building.id === id);
+}
+
 // list of buildings
 export const buildings: Building[] = [
   {
