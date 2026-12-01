@@ -18,6 +18,8 @@ const styles = StyleSheet.create({
     display: "flex",
     flex: 1,
     width: "90%",
+    gap: 20,
+    marginVertical: 20,
   },
 });
 

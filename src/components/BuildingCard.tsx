@@ -1,12 +1,35 @@
 import { Building } from "@/data/Building";
+import { getResourceById } from "@/data/Resources";
+import { useGameState } from "@/gameState";
+import { Lucide } from "@react-native-vector-icons/lucide";
 import { StyleSheet, Text, View } from "react-native";
+import ProgressBar from "./ProgressBar";
 
 export default function BuildingCard({ building }: { building: Building }) {
+  const game = useGameState();
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, { backgroundColor: building.color }]}>
       <Text style={styles.cardTitle}>{building.name}</Text>
-      <View>
-        <Text style={styles.resourceNum}></Text>
+      <View style={styles.progressBarContainer}>
+        <Text style={styles.resourceNum}>
+          {building.takes &&
+            building.takes?.amount +
+              " " +
+              getResourceById(building.takes?.resourceId)?.name}
+        </Text>
+        <Lucide name="arrow-right" />
+        <ProgressBar
+          style={{ flex: 1, backgroundColor: "lightblue" }}
+          fillStyle={{ backgroundColor: "blue" }}
+          value={game.buildingTimers[building.id]}
+          max={building.baseTime}
+        />
+        <Lucide name="arrow-right" />
+        <Text style={styles.resourceNum}>
+          {building.gives.amount +
+            " " +
+            getResourceById(building.gives.resourceId)?.name}
+        </Text>
       </View>
     </View>
   );
@@ -17,14 +40,23 @@ const styles = StyleSheet.create({
     padding: 8,
     width: "100%",
     borderRadius: 16,
-    backgroundColor: "blue",
+    backgroundColor: "lightblue",
   },
   cardTitle: {
     fontSize: 24,
-    color: "white",
+    color: "black",
+    fontFamily: "Nunito SemiBold",
   },
   resourceNum: {
     fontSize: 12,
-    color: "white",
+    color: "black",
+    fontFamily: "Nunito",
+  },
+  progressBarContainer: {
+    flex: 1,
+    flexDirection: "row",
+    gap: 8,
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
