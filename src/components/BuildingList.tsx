@@ -1,13 +1,29 @@
 "use client";
 import BuildingCard from "@/components/BuildingCard";
 import { buildings } from "@/data/Building";
-import { StyleSheet, View } from "react-native";
+import { getResourceById } from "@/data/Resources";
+import { useGameState } from "@/gameState";
+import Lucide from "@react-native-vector-icons/lucide";
+import { StyleSheet, Text, View } from "react-native";
 
 const BuildingList = () => {
+  const game = useGameState();
   return (
     <View style={styles.list}>
-      {buildings.map((building) => (
-        <BuildingCard key={building.id} building={building} />
+      {buildings.map((building, i) => (
+        <View key={building.id}>
+          {building.takes && (
+            <View style={styles.resourceTextContainer}>
+              {i > 0 && <Lucide name="arrow-down" size={20} />}
+              <Text style={styles.resourceText}>
+                {game.storedResources[building.takes.resourceId]}{" "}
+                {getResourceById(building.takes.resourceId)?.name}
+              </Text>
+              <Lucide name="arrow-down" size={20} />
+            </View>
+          )}
+          <BuildingCard building={building} />
+        </View>
       ))}
     </View>
   );
@@ -18,8 +34,19 @@ const styles = StyleSheet.create({
     display: "flex",
     flex: 1,
     width: "90%",
-    gap: 20,
+    gap: 0,
     marginVertical: 20,
+  },
+  resourceTextContainer: {
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+    marginVertical: 5,
+    gap: 5,
+  },
+  resourceText: {
+    textAlign: "center",
+    fontFamily: "Nunito SemiBold",
   },
 });
 

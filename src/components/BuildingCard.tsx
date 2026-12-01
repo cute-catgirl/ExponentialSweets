@@ -41,6 +41,7 @@ const styles = StyleSheet.create({
     width: "100%",
     borderRadius: 16,
     backgroundColor: "lightblue",
+    boxShadow: "0px 1px 2px gray",
   },
   cardTitle: {
     fontSize: 24,
@@ -58,5 +59,6 @@ const styles = StyleSheet.create({
     gap: 8,
     justifyContent: "center",
     alignItems: "center",
+    minHeight: 30,
   },
 });
