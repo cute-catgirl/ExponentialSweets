@@ -1,10 +1,8 @@
-// interface for resource data
 export interface Resource {
   id: string;
   name: string;
 }
 
-// get a resource buy an id
 export function getResourceById(id: string) {
   return resources.find((resource) => resource.id === id);
 }
@@ -26,5 +24,9 @@ export const resources: Resource[] = [
   {
     id: "flavored_syrup",
     name: "Flavored Syrup",
+  },
+  {
+    id: "sugar_crystals",
+    name: "Sugar Crystals", // rebirth currency
   },
 ];
