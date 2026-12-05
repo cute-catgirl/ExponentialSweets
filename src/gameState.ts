@@ -1,22 +1,24 @@
 import { create } from "zustand";
 
-// Interface for the game state
 interface GameState {
   upgradesOwned: Record<string, number>;
   storedResources: Record<string, number>;
   buildingTimers: Record<string, number>;
+  permanentUpgradesOwned: Record<string, number>;
   addResource: (resourceId: string, amount: number) => void;
   removeResource: (resourceId: string, amount: number) => void;
   setBuildingTimer: (buildingId: string, amount: number) => void;
+  addPermanentUpgrade: (upgradeId: string, amount: number) => void;
+  rebirth: (currencyGained: number) => void;
 }
 
-// Zustand store for the game state
 export const useGameState = create<GameState>()((set) => ({
   upgradesOwned: {}, // e.g. {upgradeName: 3}
   storedResources: {
     syrup: 30,
   }, // e.g. {syrup: 30}
   buildingTimers: {}, // e.g. {boiler: 1500}
+  permanentUpgradesOwned: {}, // e.g. {permanent1: 2}, kept after rebirth
   addResource: (resourceId: string, amount: number) =>
     set((state) => ({
       storedResources: {
@@ -36,6 +38,24 @@ export const useGameState = create<GameState>()((set) => ({
       buildingTimers: {
         ...state.buildingTimers,
         [buildingId]: timer,
+      },
+    })),
+  addPermanentUpgrade: (upgradeId: string, amount: number) =>
+    set((state) => ({
+      permanentUpgradesOwned: {
+        ...state.permanentUpgradesOwned,
+        [upgradeId]: (state.permanentUpgradesOwned[upgradeId] ?? 0) + amount,
+      },
+    })),
+  // resets progress back to the start, but keeps sugar crystals and permanent upgrades
+  rebirth: (currencyGained: number) =>
+    set((state) => ({
+      upgradesOwned: {},
+      buildingTimers: {},
+      storedResources: {
+        syrup: 30,
+        sugar_crystals:
+          (state.storedResources["sugar_crystals"] ?? 0) + currencyGained,
       },
     })),
 }));
