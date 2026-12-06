@@ -7,28 +7,21 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 interface UpgradeCardProps {
   upgrade: Upgrade;
+  playerUpgrade: OwnedUpgrade;
   buyCount: number;
+  playerCurrency: number;
 }
 
-const UpgradeCard = ({ upgrade, buyCount }: UpgradeCardProps) => {
-  const game = useGameState();
-
-  const resource = getResourceById(upgrade.cost.resourceId);
-  const building = getBuildingById(upgrade.buildingId);
-
-  const upgradesOwned: Record<string, number> = useGameState(
-    (s) => s.upgradesOwned,
-  );
-
-  const amountOwned = upgradesOwned[upgrade.id] ?? 0;
-
+const UpgradeCard = ({
+  upgrade,
+  playerUpgrade,
+  buyCount,
+  playerCurrency,
+}: UpgradeCardProps) => {
   // get the max ammount of this upgrade that can possibly be bought
   const maxBuyCount = () => {
-    return (
-      (game.storedResources[upgrade.cost.resourceId] || 0) / upgrade.cost.amount
-    );
+    return playerCurrency / upgrade.cost;
   };
-
   // gets the true buy count, since -1 is used to represent max
   const trueBuyCount = () => {
     // check if buy count is -1
@@ -41,7 +34,6 @@ const UpgradeCard = ({ upgrade, buyCount }: UpgradeCardProps) => {
     // return the buy count since it was not max
     return buyCount;
   };
-
   // handles setting the text styling for the buy button
   const handleBuyButtonTextStyle = () => {
     // check if the cost is affordable
@@ -53,31 +45,23 @@ const UpgradeCard = ({ upgrade, buyCount }: UpgradeCardProps) => {
     return { ...styles.buyButtonText, ...styles.TooExpensiveColor };
   };
 
-  const getUpgradeEffectDescription = () => {
-    const description =
-      getUpgradeTypeById(upgrade.upgradeTypeId)?.description || "unknown";
-    return description
-      .replaceAll("{building}", building?.name || "unknown")
-      .replaceAll("{amount}", upgrade.upgradeEffect.toString());
-  };
-
   return (
     <View style={styles.upgradeCard}>
       <View style={styles.upgradeHeader}>
         <Text>{upgrade.name}</Text>
-        <Text>(x{amountOwned})</Text>
+        <Text>(x{playerUpgrade.amountOwned})</Text>
       </View>
       <View style={styles.upgradeDetails}>
-        <Text>{getUpgradeEffectDescription()}</Text>
-        {/* <Text>per stack: +${upgrade.baseEffect}/sec</Text>
-        <Text>current impact: +${amountOwned * upgrade.baseEffect}/sec</Text> */}
+        <Text>per stack: +${upgrade.baseEffect}/sec</Text>
+        <Text>
+          current impact: +${playerUpgrade.amountOwned * upgrade.baseEffect}/sec
+        </Text>
       </View>
       <View style={styles.buySection}>
         <Text>buy x{trueBuyCount()}:</Text>
         <Pressable style={styles.buyButton}>
           <Text style={handleBuyButtonTextStyle()}>
-            cost: {trueBuyCount() * upgrade.cost.amount}{" "}
-            {resource?.name || "unknown"}
+            cost: ${trueBuyCount() * upgrade.cost}
           </Text>
         </Pressable>
       </View>

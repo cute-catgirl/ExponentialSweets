@@ -30,41 +30,19 @@ const UpgradeBuyOptions = ({
 
   return (
     <View style={styles.buyAmountCard}>
-      <Pressable
-        onPress={handleBuy1}
-        style={[
-          styles.buyAmountButton,
-          curBuyCount == 1 ? styles.buttonSelected : undefined,
-        ]}
-      >
-        <Text style={styles.centerText}>x1</Text>
+      {/* simply here to display the buy count while testing */}
+      <Text>{curBuyCount}</Text>
+      <Pressable onClick={handleBuy1} style={styles.buyAmountButton}>
+        <Text>x1</Text>
       </Pressable>
-      <Pressable
-        onPress={handleBuy5}
-        style={[
-          styles.buyAmountButton,
-          curBuyCount == 5 ? styles.buttonSelected : undefined,
-        ]}
-      >
-        <Text style={styles.centerText}>x5</Text>
+      <Pressable onClick={handleBuy5} style={styles.buyAmountButton}>
+        <Text>x5</Text>
       </Pressable>
-      <Pressable
-        onPress={handleBuy10}
-        style={[
-          styles.buyAmountButton,
-          curBuyCount == 10 ? styles.buttonSelected : undefined,
-        ]}
-      >
-        <Text style={styles.centerText}>x10</Text>
+      <Pressable onClick={handleBuy10} style={styles.buyAmountButton}>
+        <Text>x10</Text>
       </Pressable>
-      <Pressable
-        onPress={handleBuyMax}
-        style={[
-          styles.buyAmountButton,
-          curBuyCount == -1 ? styles.buttonSelected : undefined,
-        ]}
-      >
-        <Text style={styles.centerText}>max</Text>
+      <Pressable onClick={handleBuyMax} style={styles.buyAmountButton}>
+        <Text>max</Text>
       </Pressable>
     </View>
   );
