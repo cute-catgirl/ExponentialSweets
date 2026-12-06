@@ -37,9 +37,9 @@ const UpgradeList = ({ upgrades, player, buyCount }: UpgradeListProps) => {
         <UpgradeCard
           key={upgrade.id}
           upgrade={upgrade}
-          playerUpgrade={findUpgrade(upgrade.id)}
+          // playerUpgrade={findUpgrade(upgrade.id)}
           buyCount={buyCount}
-          playerCurrency={player.baseCurrency}
+          // playerCurrency={player.baseCurrency}
         />
       ))}
     </View>

@@ -28,7 +28,7 @@ export const buildings: Building[] = [
     baseTime: 5000,
     takes: {
       resourceId: "syrup",
-      amount: 2,
+      amount: 1,
     },
     gives: {
       resourceId: "boiling_syrup",
@@ -36,16 +36,44 @@ export const buildings: Building[] = [
     },
   },
   {
-    id: "flavor_adder",
-    name: "Flavor Adder",
+    id: "puller",
+    name: "Pulling Machine",
     color: "pink",
-    baseTime: 10000,
+    baseTime: 5000,
     takes: {
       resourceId: "boiling_syrup",
       amount: 1,
     },
     gives: {
-      resourceId: "flavored_syrup",
+      resourceId: "pulled_sugar",
+      amount: 1,
+    },
+  },
+  {
+    id: "letterer",
+    name: "Lettering Folder",
+    color: "aqua",
+    baseTime: 5000,
+    takes: {
+      resourceId: "pulled_sugar",
+      amount: 1,
+    },
+    gives: {
+      resourceId: "lettered_roll",
+      amount: 1,
+    },
+  },
+  {
+    id: "spaghettifier",
+    name: "Spaghettifier",
+    color: "salmon",
+    baseTime: 5000,
+    takes: {
+      resourceId: "lettered_roll",
+      amount: 1,
+    },
+    gives: {
+      resourceId: "rock",
       amount: 1,
     },
   },

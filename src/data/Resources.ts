@@ -10,8 +10,8 @@ export function getResourceById(id: string) {
 // list of resources
 export const resources: Resource[] = [
   {
-    id: "candy",
-    name: "Candy",
+    id: "rock",
+    name: "Rock",
   },
   {
     id: "syrup",
@@ -22,8 +22,12 @@ export const resources: Resource[] = [
     name: "Boiling Syrup",
   },
   {
-    id: "flavored_syrup",
-    name: "Flavored Syrup",
+    id: "pulled_sugar",
+    name: "Pulled Sugar",
+  },
+  {
+    id: "lettered_roll",
+    name: "Lettered Roll",
   },
   {
     id: "sugar_crystals",

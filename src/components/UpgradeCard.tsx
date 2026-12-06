@@ -1,26 +1,24 @@
 // "use client"
 import { getBuildingById } from "@/data/Building";
-import { getResourceById } from "@/data/Resources";
 import { getUpgradeTypeById, Upgrade } from "@/data/Upgrade";
 import { useGameState } from "@/gameState";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 interface UpgradeCardProps {
   upgrade: Upgrade;
-  playerUpgrade: OwnedUpgrade;
   buyCount: number;
-  playerCurrency: number;
 }
 
-const UpgradeCard = ({
-  upgrade,
-  playerUpgrade,
-  buyCount,
-  playerCurrency,
-}: UpgradeCardProps) => {
+const UpgradeCard = ({ upgrade, buyCount }: UpgradeCardProps) => {
+  const game = useGameState();
+
+  const building = getBuildingById(upgrade.buildingId);
+
+  const level = game.buildingLevels.resourceId ?? 0;
+
   // get the max ammount of this upgrade that can possibly be bought
   const maxBuyCount = () => {
-    return playerCurrency / upgrade.cost;
+    return game.storedResources.rock / upgrade.cost.amount;
   };
   // gets the true buy count, since -1 is used to represent max
   const trueBuyCount = () => {
@@ -45,23 +43,36 @@ const UpgradeCard = ({
     return { ...styles.buyButtonText, ...styles.TooExpensiveColor };
   };
 
+  const getUpgradeEffectDescription = () => {
+    const description =
+      getUpgradeTypeById(upgrade.upgradeTypeId)?.description || "unknown";
+    return description
+      .replaceAll("{building}", building?.name || "unknown")
+      .replaceAll("{amount}", upgrade.upgradeEffect.toString());
+  };
+
+  const handleUpgradePurchase = () => {
+    game.upgradeBuilding(upgrade.buildingId, trueBuyCount());
+    game.removeResource("rock", trueBuyCount() * upgrade.cost.amount);
+  };
+
   return (
     <View style={styles.upgradeCard}>
       <View style={styles.upgradeHeader}>
         <Text>{upgrade.name}</Text>
-        <Text>(x{playerUpgrade.amountOwned})</Text>
+        <Text>(x{level})</Text>
       </View>
       <View style={styles.upgradeDetails}>
-        <Text>per stack: +${upgrade.baseEffect}/sec</Text>
+        {/* <Text>per stack: +${upgrade.baseEffect}/sec</Text>
         <Text>
           current impact: +${playerUpgrade.amountOwned * upgrade.baseEffect}/sec
-        </Text>
+        </Text> */}
       </View>
       <View style={styles.buySection}>
         <Text>buy x{trueBuyCount()}:</Text>
-        <Pressable style={styles.buyButton}>
+        <Pressable style={styles.buyButton} onClick={handleUpgradePurchase}>
           <Text style={handleBuyButtonTextStyle()}>
-            cost: ${trueBuyCount() * upgrade.cost}
+            cost: ${trueBuyCount() * upgrade.cost.amount}
           </Text>
         </Pressable>
       </View>
