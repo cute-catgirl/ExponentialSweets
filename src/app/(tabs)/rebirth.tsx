@@ -1,6 +1,6 @@
-import PermanentUpgradeCard from "@/components/PermanentUpgradeCard";
 import RebirthCard from "@/components/RebirthCard";
-import { permanentUpgrades } from "@/data/Rebirth";
+import UpgradeCard from "@/components/UpgradeCard";
+import { permanentUpgrades } from "@/data/Upgrade";
 import { useGameState } from "@/gameState";
 import { Lucide } from "@react-native-vector-icons/lucide";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -19,7 +19,7 @@ export default function Rebirth() {
         <RebirthCard />
         <Text style={styles.sectionTitle}>Permanent Upgrades</Text>
         {permanentUpgrades.map((upgrade) => (
-          <PermanentUpgradeCard key={upgrade.id} upgrade={upgrade} />
+          <UpgradeCard key={upgrade.id} upgrade={upgrade} />
         ))}
       </View>
     </ScrollView>

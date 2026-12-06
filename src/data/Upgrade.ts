@@ -45,6 +45,9 @@ export interface Upgrade {
     amount: number;
   };
   upgradeEffect: number;
+  maxOwned?: number;
+  color?: string;
+  permanent: boolean;
 }
 
 // list of upgrades
@@ -55,10 +58,11 @@ export const upgrades: Upgrade[] = [
     upgradeTypeId: "reduceTime",
     name: "Upgrade A",
     cost: {
-      resourceId: "candy",
+      resourceId: "rock",
       amount: 10,
     },
     upgradeEffect: 0.05,
+    permanent: false,
   },
   {
     id: "upgrade2",
@@ -66,10 +70,11 @@ export const upgrades: Upgrade[] = [
     upgradeTypeId: "reduceCost",
     name: "Upgrade B",
     cost: {
-      resourceId: "candy",
+      resourceId: "rock",
       amount: 100,
     },
     upgradeEffect: 0.05,
+    permanent: false,
   },
   {
     id: "upgrade3",
@@ -77,9 +82,53 @@ export const upgrades: Upgrade[] = [
     upgradeTypeId: "increaseOutput",
     name: "Upgrade C",
     cost: {
-      resourceId: "candy",
+      resourceId: "rock",
       amount: 1000,
     },
     upgradeEffect: 0.05,
+    permanent: false,
+  },
+];
+
+export const permanentUpgrades: Upgrade[] = [
+  {
+    id: "permanent1",
+    buildingId: "boiler",
+    upgradeTypeId: "reduceTime",
+    name: "Eternal Flame",
+    cost: {
+      resourceId: "sugar_crystals",
+      amount: 1,
+    },
+    upgradeEffect: 0.1,
+    maxOwned: 5,
+    permanent: true,
+  },
+  {
+    id: "permanent2",
+    buildingId: "puller",
+    upgradeTypeId: "reduceTime",
+    name: "Faster Pulling",
+    cost: {
+      resourceId: "sugar_crystals",
+      amount: 2,
+    },
+    upgradeEffect: 0.1,
+    maxOwned: 5,
+    permanent: true,
+  },
+  {
+    id: "permanent3",
+    buildingId: "puller",
+    upgradeTypeId: "increaseOutput",
+    name: "Efficient Pulling",
+    color: "plum",
+    cost: {
+      resourceId: "sugar_crystals",
+      amount: 5,
+    },
+    upgradeEffect: 0.25,
+    maxOwned: 4,
+    permanent: true,
   },
 ];

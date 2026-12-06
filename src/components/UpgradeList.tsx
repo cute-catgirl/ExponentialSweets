@@ -1,7 +1,7 @@
 "use client";
 import UpgradeCard from "@/components/UpgradeCard";
 import { upgrades } from "@/data/Upgrade";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 interface UpgradeListProps {
   buyCount: number;
@@ -9,14 +9,27 @@ interface UpgradeListProps {
 
 const UpgradeList = ({ buyCount }: UpgradeListProps) => {
   return (
-    <View>
-      {upgrades.map((upgrade) => (
-        <UpgradeCard key={upgrade.id} upgrade={upgrade} buyCount={buyCount} />
-      ))}
-    </View>
+    <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.list}>
+        {upgrades.map((upgrade) => (
+          <UpgradeCard key={upgrade.id} upgrade={upgrade} buyCount={buyCount} />
+        ))}
+      </View>
+    </ScrollView>
   );
 };
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  list: {
+    width: "90%",
+    gap: 10,
+    marginVertical: 20,
+  },
+});
 
 export default UpgradeList;

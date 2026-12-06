@@ -30,18 +30,40 @@ const UpgradeBuyOptions = ({
 
   return (
     <View style={styles.buyAmountCard}>
-      {/* simply here to display the buy count while testing */}
-      <Text>{curBuyCount}</Text>
-      <Pressable onClick={handleBuy1} style={styles.buyAmountButton}>
+      <Pressable
+        onPress={handleBuy1}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount === 1 && styles.buttonSelected,
+        ]}
+      >
         <Text>x1</Text>
       </Pressable>
-      <Pressable onClick={handleBuy5} style={styles.buyAmountButton}>
+      <Pressable
+        onPress={handleBuy5}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount === 5 && styles.buttonSelected,
+        ]}
+      >
         <Text>x5</Text>
       </Pressable>
-      <Pressable onClick={handleBuy10} style={styles.buyAmountButton}>
+      <Pressable
+        onPress={handleBuy10}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount === 10 && styles.buttonSelected,
+        ]}
+      >
         <Text>x10</Text>
       </Pressable>
-      <Pressable onClick={handleBuyMax} style={styles.buyAmountButton}>
+      <Pressable
+        onPress={handleBuyMax}
+        style={[
+          styles.buyAmountButton,
+          curBuyCount === -1 && styles.buttonSelected,
+        ]}
+      >
         <Text>max</Text>
       </Pressable>
     </View>
@@ -53,6 +75,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     padding: 2,
     gap: 2,
+    marginRight: 8,
   },
   buyAmountButton: {
     margin: 2,
@@ -62,6 +85,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     aspectRatio: 1,
     justifyContent: "center",
+    alignItems: "center",
   },
   buttonSelected: {
     backgroundColor: "#7d97ff",

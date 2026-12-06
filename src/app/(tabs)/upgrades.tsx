@@ -5,9 +5,9 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 export default function Upgrades() {
-  const [buyCount, setBuyCount] = useState(0);
+  const [buyCount, setBuyCount] = useState(1);
   return (
-    <View style={styles.container}>
+    <View>
       <Tabs.Screen
         options={{
           headerRight: () => (

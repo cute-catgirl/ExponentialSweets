@@ -39,7 +39,7 @@ export const buildings: Building[] = [
     id: "puller",
     name: "Pulling Machine",
     color: "pink",
-    baseTime: 5000,
+    baseTime: 6000,
     takes: {
       resourceId: "boiling_syrup",
       amount: 1,
@@ -53,7 +53,7 @@ export const buildings: Building[] = [
     id: "letterer",
     name: "Lettering Folder",
     color: "aqua",
-    baseTime: 5000,
+    baseTime: 7000,
     takes: {
       resourceId: "pulled_sugar",
       amount: 1,
@@ -67,7 +67,7 @@ export const buildings: Building[] = [
     id: "spaghettifier",
     name: "Spaghettifier",
     color: "salmon",
-    baseTime: 5000,
+    baseTime: 10000,
     takes: {
       resourceId: "lettered_roll",
       amount: 1,
