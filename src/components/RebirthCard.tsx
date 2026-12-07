@@ -25,7 +25,7 @@ export default function RebirthCard() {
           max={candyPerCrystal}
         />
         <Text style={styles.cardText}>
-          {Math.floor(candy)} / {candyPerCrystal} Candy
+          {Math.floor(candy)} / {candyPerCrystal} Rock
         </Text>
       </View>
       <Pressable
