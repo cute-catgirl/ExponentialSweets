@@ -56,7 +56,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade1",
     buildingId: "boiler",
     upgradeTypeId: "reduceTime",
-    name: "Upgrade A",
+    name: "Hotter Flames",
     cost: {
       resourceId: "rock",
       amount: 10,
@@ -68,7 +68,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade2",
     buildingId: "boiler",
     upgradeTypeId: "reduceCost",
-    name: "Upgrade B",
+    name: "Spill Catcher",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -80,7 +80,115 @@ export const upgrades: Upgrade[] = [
     id: "upgrade3",
     buildingId: "boiler",
     upgradeTypeId: "increaseOutput",
-    name: "Upgrade C",
+    name: "Anti-Stick Spray",
+    cost: {
+      resourceId: "rock",
+      amount: 1000,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade4",
+    buildingId: "puller",
+    upgradeTypeId: "reduceTime",
+    name: "Pullier Pulling",
+    cost: {
+      resourceId: "rock",
+      amount: 10,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade5",
+    buildingId: "puller",
+    upgradeTypeId: "reduceCost",
+    name: "Reduce Squasher",
+    cost: {
+      resourceId: "rock",
+      amount: 100,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade6",
+    buildingId: "puller",
+    upgradeTypeId: "increaseOutput",
+    name: "Rip Resistance",
+    cost: {
+      resourceId: "rock",
+      amount: 1000,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade7",
+    buildingId: "letterer",
+    upgradeTypeId: "reduceTime",
+    name: "More Monkeys",
+    cost: {
+      resourceId: "rock",
+      amount: 10,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade8",
+    buildingId: "letterer",
+    upgradeTypeId: "reduceCost",
+    name: "Feed Monkeys",
+    cost: {
+      resourceId: "rock",
+      amount: 100,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade9",
+    buildingId: "letterer",
+    upgradeTypeId: "increaseOutput",
+    name: "Improve Typewriters",
+    cost: {
+      resourceId: "rock",
+      amount: 1000,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade10",
+    buildingId: "spaghettifier",
+    upgradeTypeId: "reduceTime",
+    name: "Pasta Optimizations",
+    cost: {
+      resourceId: "rock",
+      amount: 10,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade11",
+    buildingId: "spaghettifier",
+    upgradeTypeId: "reduceCost",
+    name: "Remove Tomatos",
+    cost: {
+      resourceId: "rock",
+      amount: 100,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade12",
+    buildingId: "spaghettifier",
+    upgradeTypeId: "increaseOutput",
+    name: "",
     cost: {
       resourceId: "rock",
       amount: 1000,
@@ -132,3 +240,8 @@ export const permanentUpgrades: Upgrade[] = [
     permanent: true,
   },
 ];
+
+// get an upgrade by an id
+export function getUpgradeById(id: string) {
+  return upgrades.find((upgrade) => upgrade.id === id);
+}

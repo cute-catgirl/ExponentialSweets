@@ -1,4 +1,9 @@
-import { buildings } from "./data/Building";
+import {
+  buildings,
+  getBuildingCostMulti,
+  getBuildingOutputMulti,
+  getBuildingTimerMulti,
+} from "./data/Building";
 import { useGameState } from "./gameState";
 
 let previous: number;
@@ -37,7 +42,7 @@ function gameLoop(delta: number) {
     if (building.takes) {
       if (
         (game.storedResources[building.takes.resourceId] ?? 0) <
-        building.takes.amount
+        building.takes.amount * getBuildingCostMulti(building.id)
       ) {
         continue;
       }
@@ -48,18 +53,28 @@ function gameLoop(delta: number) {
       (game.buildingTimers[building.id] || 0) + deltaMs,
     );
     // If the timer is higher than the time interval of the building...
-    if (game.buildingTimers[building.id] >= building.baseTime) {
+    if (
+      game.buildingTimers[building.id] >=
+      building.baseTime * getBuildingTimerMulti(building.id)
+    ) {
       // Remove resources the building takes
       if (building.takes) {
-        game.removeResource(building.takes.resourceId, building.takes.amount);
+        game.removeResource(
+          building.takes.resourceId,
+          building.takes.amount * getBuildingCostMulti(building.id),
+        );
       }
       // Add resources the building gives
-      game.addResource(building.gives.resourceId, building.gives.amount);
+      game.addResource(
+        building.gives.resourceId,
+        building.gives.amount * getBuildingOutputMulti(building.id),
+      );
       // And reset the timer!
       // (we subtract instead of setting to 0 to guarantee no time is lost)
       game.setBuildingTimer(
         building.id,
-        game.buildingTimers[building.id] - building.baseTime,
+        game.buildingTimers[building.id] -
+          building.baseTime * getBuildingTimerMulti(building.id),
       );
     }
   }

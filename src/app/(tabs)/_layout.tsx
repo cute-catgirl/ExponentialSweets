@@ -11,6 +11,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Lucide size={28} name="home" color={color} />
           ),
+          headerTitleAlign: "left",
         }}
       />
       <Tabs.Screen
@@ -20,6 +21,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Lucide size={28} name="flask-conical" color={color} />
           ),
+          headerTitleAlign: "left",
         }}
       />
       <Tabs.Screen
@@ -29,6 +31,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Lucide size={28} name="arrow-big-up-dash" color={color} />
           ),
+          headerTitleAlign: "left",
         }}
       />
     </Tabs>
