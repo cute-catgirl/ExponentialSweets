@@ -1,6 +1,6 @@
 "use client";
 import BuildingCard from "@/components/BuildingCard";
-import { buildings } from "@/data/Building";
+import { buildings, isBuildingUnlocked } from "@/data/Building";
 import { getResourceById } from "@/data/Resources";
 import { useGameState } from "@/gameState";
 import { styles } from "@/styling/Universal";
@@ -11,13 +11,15 @@ const BuildingList = () => {
   const game = useGameState();
   return (
     <View style={[styles.list, styles.buildingList]}>
-      {buildings.map((building, i) => (
+      {buildings
+        .filter((building) => isBuildingUnlocked(building, game.upgradesOwned))
+        .map((building, i) => (
         <View key={building.id}>
           {building.takes && (
             <View style={styles.resourceTextContainer}>
               {i > 0 && <Lucide name="arrow-down" size={20} />}
               <Text style={styles.resourceText}>
-                {game.storedResources[building.takes.resourceId].toFixed(2)}{" "}
+                {(game.storedResources[building.takes.resourceId] ?? 0).toFixed(2)}{" "}
                 {getResourceById(building.takes.resourceId)?.name}
               </Text>
               <Lucide name="arrow-down" size={20} />

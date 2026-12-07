@@ -27,6 +27,12 @@ export const upgradeTypes: UpgradeType[] = [
     description: "Increase {building} conversion output by {amount}",
     effect: () => "TEST",
   },
+  {
+    id: "unlockBuilding",
+    name: "Unlock Building",
+    description: "Unlock the {building}",
+    effect: () => "TEST",
+  },
 ];
 
 // get an upgrade type buy an id
@@ -237,6 +243,19 @@ export const permanentUpgrades: Upgrade[] = [
     },
     upgradeEffect: 0.25,
     maxOwned: 4,
+    permanent: true,
+  },
+  {
+    id: "unlock_syrup_pump",
+    buildingId: "syrup_pump",
+    upgradeTypeId: "unlockBuilding",
+    name: "Syrup Pump",
+    cost: {
+      resourceId: "sugar_crystals",
+      amount: 15,
+    },
+    upgradeEffect: 0,
+    maxOwned: 1,
     permanent: true,
   },
 ];

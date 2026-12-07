@@ -15,7 +15,7 @@ export default function Index() {
       <Pressable 
         style={({ pressed }) => [
           styles.bigButton,
-          pressed && styles.buttonActive,
+          pressed && styles.bigButtonActive,
         ]}
        onPress={handleTap}>
         <Text style={styles.bigButtonText} selectable={false}>+1 Syrup</Text>
