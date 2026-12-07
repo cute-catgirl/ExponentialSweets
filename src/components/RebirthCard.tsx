@@ -9,6 +9,7 @@ export default function RebirthCard() {
 
   const rockMade = game.totalMade["rock"] ?? 0;
   const rebirthCost = getRebirthCost(game.rebirthCount);
+  // 1 sugar crystal for every rebirthCost rock made since the last rebirth
   const crystalsGained = Math.floor(rockMade / rebirthCost);
   const canRebirth = crystalsGained > 0;
 

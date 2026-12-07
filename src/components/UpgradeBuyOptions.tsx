@@ -1,6 +1,11 @@
 import { styles } from "@/styling/Universal";
 import { Pressable, Text, View } from "react-native";
 
+interface BuyCountButtonProps {
+  countLabel: String;
+  clickHandler: () => void;
+}
+
 interface UpgradeBuyOptionsProps {
   curBuyCount: number;
   setNewBuyCount: (newBuyCount: number) => void;
@@ -10,6 +15,7 @@ const UpgradeBuyOptions = ({
   curBuyCount,
   setNewBuyCount,
 }: UpgradeBuyOptionsProps) => {
+  // button click handlers
   const handleBuy1 = () => {
     setNewBuyCount(1);
   };

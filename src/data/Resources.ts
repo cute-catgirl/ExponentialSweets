@@ -7,6 +7,7 @@ export function getResourceById(id: string) {
   return resources.find((resource) => resource.id === id);
 }
 
+// list of resources
 export const resources: Resource[] = [
   {
     id: "rock",
@@ -30,6 +31,6 @@ export const resources: Resource[] = [
   },
   {
     id: "sugar_crystals",
-    name: "Sugar Crystals",
+    name: "Sugar Crystals", // rebirth currency
   },
 ];

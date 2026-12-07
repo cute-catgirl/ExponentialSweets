@@ -5,7 +5,7 @@ interface GameState {
   upgradesOwned: Record<string, number>;
   storedResources: Record<string, number>;
   buildingTimers: Record<string, number>;
-  totalMade: Record<string, number>;
+  totalMade: Record<string, number>; // resources made since the last rebirth
   rebirthCount: number;
   addResource: (resourceId: string, amount: number) => void;
   removeResource: (resourceId: string, amount: number) => void;
@@ -15,7 +15,7 @@ interface GameState {
 }
 
 export const useGameState = create<GameState>()((set) => ({
-  upgradesOwned: {},
+  upgradesOwned: {}, // e.g. {upgradeName: 3}
   storedResources: {
     syrup: 0,
     boiling_syrup: 0,
@@ -23,10 +23,11 @@ export const useGameState = create<GameState>()((set) => ({
     lettered_roll: 0,
     rock: 0,
     sugar_crystals: 0,
-  },
-  buildingTimers: {},
-  totalMade: {},
+  }, // e.g. {syrup: 30}
+  buildingTimers: {}, // e.g. {boiler: 1500}
+  totalMade: {}, // e.g. {rock: 250}
   rebirthCount: 0,
+  permanentUpgradesOwned: {}, // e.g. {permanent1: 2}, kept after rebirth
   addResource: (resourceId: string, amount: number) =>
     set((state) => ({
       storedResources: {
@@ -59,6 +60,7 @@ export const useGameState = create<GameState>()((set) => ({
         [upgradeId]: (state.upgradesOwned[upgradeId] ?? 0) + amount,
       },
     })),
+  // resets progress back to the start, but keeps sugar crystals and permanent upgrades
   rebirth: (currencyGained: number) =>
     set((state) => ({
       upgradesOwned: Object.fromEntries(

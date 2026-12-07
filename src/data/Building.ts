@@ -1,6 +1,7 @@
 import { useGameState } from "@/gameState";
 import { permanentUpgrades, upgrades } from "./Upgrade";
 
+// interface for building data
 export interface Building {
   id: string;
   name: string;
@@ -17,10 +18,12 @@ export interface Building {
   };
 }
 
+// get a building buy an id
 export function getBuildingById(id: string) {
   return buildings.find((building) => building.id === id);
 }
 
+// check if a building has been unlocked by its upgrade
 export function isBuildingUnlocked(
   building: Building,
   upgradesOwned: Record<string, number>,
@@ -76,6 +79,7 @@ export function getBuildingOutputMulti(buildingId: string) {
   return outputMulti;
 }
 
+// list of buildings
 export const buildings: Building[] = [
   {
     id: "syrup_pump",
