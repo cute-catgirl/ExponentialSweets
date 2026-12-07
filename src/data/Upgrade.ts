@@ -56,7 +56,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade1",
     buildingId: "boiler",
     upgradeTypeId: "reduceTime",
-    name: "Upgrade A",
+    name: "Hotter Flames",
     cost: {
       resourceId: "rock",
       amount: 10,
@@ -68,7 +68,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade2",
     buildingId: "boiler",
     upgradeTypeId: "reduceCost",
-    name: "Upgrade B",
+    name: "Spill Catcher",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -80,7 +80,43 @@ export const upgrades: Upgrade[] = [
     id: "upgrade3",
     buildingId: "boiler",
     upgradeTypeId: "increaseOutput",
-    name: "Upgrade C",
+    name: "Anti-Stick Spray",
+    cost: {
+      resourceId: "rock",
+      amount: 1000,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade4",
+    buildingId: "puller",
+    upgradeTypeId: "reduceTime",
+    name: "Hotter Flames",
+    cost: {
+      resourceId: "rock",
+      amount: 10,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade5",
+    buildingId: "puller",
+    upgradeTypeId: "reduceCost",
+    name: "Spill Catcher",
+    cost: {
+      resourceId: "rock",
+      amount: 100,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade6",
+    buildingId: "puller",
+    upgradeTypeId: "increaseOutput",
+    name: "Anti-Stick Spray",
     cost: {
       resourceId: "rock",
       amount: 1000,
