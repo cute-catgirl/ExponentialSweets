@@ -104,7 +104,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade5",
     buildingId: "puller",
     upgradeTypeId: "reduceCost",
-    name: "Reduce Squasher",
+    name: "Auto Flavouring",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -116,7 +116,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade6",
     buildingId: "puller",
     upgradeTypeId: "increaseOutput",
-    name: "Rip Resistance",
+    name: "Air Injector",
     cost: {
       resourceId: "rock",
       amount: 1000,
@@ -128,7 +128,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade7",
     buildingId: "letterer",
     upgradeTypeId: "reduceTime",
-    name: "More Monkeys",
+    name: "Robotic Arms",
     cost: {
       resourceId: "rock",
       amount: 10,
@@ -140,7 +140,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade8",
     buildingId: "letterer",
     upgradeTypeId: "reduceCost",
-    name: "Feed Monkeys",
+    name: "Waste Recycler",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -152,7 +152,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade9",
     buildingId: "letterer",
     upgradeTypeId: "increaseOutput",
-    name: "Improve Typewriters",
+    name: "Folding Lessons",
     cost: {
       resourceId: "rock",
       amount: 1000,
@@ -164,7 +164,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade10",
     buildingId: "spaghettifier",
     upgradeTypeId: "reduceTime",
-    name: "Pasta Optimizations",
+    name: "Faster Wheels",
     cost: {
       resourceId: "rock",
       amount: 10,
@@ -176,7 +176,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade11",
     buildingId: "spaghettifier",
     upgradeTypeId: "reduceCost",
-    name: "Remove Tomatos",
+    name: "Auto Spiraling",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -188,7 +188,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade12",
     buildingId: "spaghettifier",
     upgradeTypeId: "increaseOutput",
-    name: "",
+    name: "Efficient Compression",
     cost: {
       resourceId: "rock",
       amount: 1000,
