@@ -8,6 +8,12 @@ export interface UpgradeType {
 // list of upgrade tpyes
 export const upgradeTypes: UpgradeType[] = [
   {
+    id: "syrupCount",
+    name: "Syrup Shipments",
+    description: "Increases syrup production by 1 per second.",
+    effect: () => "TEST",
+  },
+  {
     id: "reduceTime",
     name: "Reduce Conversion Time",
     description: "Reduce {building} conversion time by {amount}",
@@ -52,6 +58,19 @@ export interface Upgrade {
 
 // list of upgrades
 export const upgrades: Upgrade[] = [
+  {
+    id: "syrupShipment",
+    buildingId: "syrup",
+    upgradeTypeId: "syrupCount",
+    name: "Syrup Shipments",
+    color: "yellow",
+    cost: {
+      resourceId: "rock",
+      amount: 5,
+    },
+    upgradeEffect: 1,
+    permanent: false,
+  },
   {
     id: "upgrade1",
     buildingId: "boiler",

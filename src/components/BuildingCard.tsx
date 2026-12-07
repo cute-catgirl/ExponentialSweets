@@ -8,7 +8,7 @@ import { getResourceById } from "@/data/Resources";
 import { useGameState } from "@/gameState";
 import { styles } from "@/styling/Universal";
 import { Lucide } from "@react-native-vector-icons/lucide";
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import ProgressBar from "./ProgressBar";
 
 export default function BuildingCard({ building }: { building: Building }) {
@@ -22,8 +22,8 @@ export default function BuildingCard({ building }: { building: Building }) {
       : 0
   ).toFixed(2);
   return (
-    <View style={[styles.card, { backgroundColor: building.color }]}>
-      <Text style={styles.cardTitle}>{building.name}</Text>
+    <View style={[styles.card, homeStyles.card, { backgroundColor: building.color }]}>
+      <Text style={[styles.cardTitle, homeStyles.title]}>{building.name}</Text>
       <View style={styles.progressBarContainer}>
         <Text style={styles.resourceNum}>
           {building.takes &&
@@ -35,7 +35,7 @@ export default function BuildingCard({ building }: { building: Building }) {
         <ProgressBar
           style={{ flex: 1, backgroundColor: "lightblue" }}
           fillStyle={{ backgroundColor: "blue" }}
-          value={game.buildingTimers[building.id]}
+          value={game.buildingTimers[building.id] ?? 0}
           max={building.baseTime * getBuildingTimerMulti(building.id)}
         />
         <Lucide name="arrow-right" />
@@ -48,3 +48,15 @@ export default function BuildingCard({ building }: { building: Building }) {
     </View>
   );
 }
+
+const homeStyles = StyleSheet.create({
+  card: {
+    flex: 1,
+    padding: 4,
+    gap: 0,
+    minHeight: 0,
+  },
+  title: {
+    fontSize: 18,
+  },
+});

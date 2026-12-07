@@ -138,4 +138,17 @@ export const styles = StyleSheet.create({
     color: "black",
     fontFamily: "Nunito SemiBold",
   },
+  homeContainer: {
+    flex: 1,
+    alignItems: "center",
+    paddingHorizontal: "5%",
+    paddingVertical: 6,
+    gap: 6,
+  },
+  tapButton: {
+    flex: 1,
+    width: "100%",
+    marginBottom: 0,
+    padding: 0,
+  },
 });

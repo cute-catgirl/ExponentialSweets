@@ -8,6 +8,7 @@ import { useGameState } from "./gameState";
 
 let previous: number;
 let request: number;
+let syrupProgress = 0;
 
 // Start the game loop
 export function startGameLoop() {
@@ -35,6 +36,19 @@ function tick(timestamp: number) {
 // This will run every tick; delta is the amount of time since the previous tick, in seconds
 function gameLoop(delta: number) {
   const deltaMs = delta * 1000; // delta in milliseconds
+  const game = useGameState.getState();
+  const syrupShipments = game.upgradesOwned["syrupShipment"] ?? 0;
+  if (syrupShipments > 0) {
+    syrupProgress += syrupShipments * delta;
+    const syrupProduced = Math.floor(syrupProgress + 1e-9);
+    if (syrupProduced > 0) {
+      game.addResource("syrup", syrupProduced);
+      syrupProgress -= syrupProduced;
+    }
+  } else {
+    syrupProgress = 0;
+  }
+
   // Process each building
   for (const building of buildings) {
     const game = useGameState.getState(); // read the latest state for each building
