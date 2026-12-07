@@ -92,7 +92,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade4",
     buildingId: "puller",
     upgradeTypeId: "reduceTime",
-    name: "Hotter Flames",
+    name: "Pullier Pulling",
     cost: {
       resourceId: "rock",
       amount: 10,
@@ -104,7 +104,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade5",
     buildingId: "puller",
     upgradeTypeId: "reduceCost",
-    name: "Spill Catcher",
+    name: "Reduce Squasher",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -116,7 +116,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade6",
     buildingId: "puller",
     upgradeTypeId: "increaseOutput",
-    name: "Anti-Stick Spray",
+    name: "Rip Resistance",
     cost: {
       resourceId: "rock",
       amount: 1000,
@@ -128,7 +128,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade7",
     buildingId: "letterer",
     upgradeTypeId: "reduceTime",
-    name: "Hotter Flames",
+    name: "More Monkeys",
     cost: {
       resourceId: "rock",
       amount: 10,
@@ -140,7 +140,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade8",
     buildingId: "letterer",
     upgradeTypeId: "reduceCost",
-    name: "Spill Catcher",
+    name: "Feed Monkeys",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -152,7 +152,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade9",
     buildingId: "letterer",
     upgradeTypeId: "increaseOutput",
-    name: "Anti-Stick Spray",
+    name: "Improve Typewriters",
     cost: {
       resourceId: "rock",
       amount: 1000,
@@ -164,7 +164,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade10",
     buildingId: "spaghettifier",
     upgradeTypeId: "reduceTime",
-    name: "Hotter Flames",
+    name: "Pasta Optimizations",
     cost: {
       resourceId: "rock",
       amount: 10,
@@ -176,7 +176,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade11",
     buildingId: "spaghettifier",
     upgradeTypeId: "reduceCost",
-    name: "Spill Catcher",
+    name: "Remove Tomatos",
     cost: {
       resourceId: "rock",
       amount: 100,
@@ -188,7 +188,7 @@ export const upgrades: Upgrade[] = [
     id: "upgrade12",
     buildingId: "spaghettifier",
     upgradeTypeId: "increaseOutput",
-    name: "Anti-Stick Spray",
+    name: "",
     cost: {
       resourceId: "rock",
       amount: 1000,
