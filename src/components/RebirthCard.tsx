@@ -27,7 +27,7 @@ export default function RebirthCard() {
           max={rebirthCost}
         />
         <Text style={styles.cardText}>
-          {Math.floor(rockMade)} / {rebirthCost} Rock made
+          {Math.floor(rockMade)} / {rebirthCost} Candy Rock made
         </Text>
       </View>
       <Pressable

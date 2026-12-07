@@ -23,7 +23,7 @@ export default function Upgrades() {
       ></Tabs.Screen>
       <View style={[styles.resourceTextContainer, styles.resTextContainerIcon]}>
         <Text style={styles.resourceText}>
-          {Math.floor(game.storedResources["rock"] ?? 0)} Rock
+          {Math.floor(game.storedResources["rock"] ?? 0)} Candy Rock
         </Text>
       </View>
       <UpgradeList buyCount={buyCount}></UpgradeList>
