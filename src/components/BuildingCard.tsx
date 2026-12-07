@@ -6,8 +6,9 @@ import {
 } from "@/data/Building";
 import { getResourceById } from "@/data/Resources";
 import { useGameState } from "@/gameState";
+import { styles } from "@/styling/Universal";
 import { Lucide } from "@react-native-vector-icons/lucide";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import ProgressBar from "./ProgressBar";
 
 export default function BuildingCard({ building }: { building: Building }) {
@@ -47,31 +48,3 @@ export default function BuildingCard({ building }: { building: Building }) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    padding: 8,
-    width: "100%",
-    borderRadius: 16,
-    backgroundColor: "lightblue",
-    boxShadow: "0px 1px 2px gray",
-  },
-  cardTitle: {
-    fontSize: 24,
-    color: "black",
-    fontFamily: "Nunito SemiBold",
-  },
-  resourceNum: {
-    fontSize: 12,
-    color: "black",
-    fontFamily: "Nunito",
-  },
-  progressBarContainer: {
-    flex: 1,
-    flexDirection: "row",
-    gap: 8,
-    justifyContent: "center",
-    alignItems: "center",
-    minHeight: 30,
-  },
-});

@@ -2,15 +2,16 @@ import RebirthCard from "@/components/RebirthCard";
 import UpgradeCard from "@/components/UpgradeCard";
 import { permanentUpgrades } from "@/data/Upgrade";
 import { useGameState } from "@/gameState";
+import { styles } from "@/styling/Universal";
 import { Lucide } from "@react-native-vector-icons/lucide";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 
 export default function Rebirth() {
   const game = useGameState();
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.list}>
-        <View style={styles.resourceTextContainer}>
+        <View style={[styles.resourceTextContainer, styles.resTextContainerIcon]}>
           <Lucide name="gem" size={20} />
           <Text style={styles.resourceText}>
             {game.storedResources["sugar_crystals"] ?? 0} Sugar Crystals
@@ -25,32 +26,3 @@ export default function Rebirth() {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  list: {
-    width: "90%",
-    gap: 10,
-    marginVertical: 20,
-  },
-  resourceTextContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 5,
-  },
-  sectionTitle: {
-    marginTop: 20, // extra space between the rebirth card and the upgrades
-    fontSize: 20,
-    color: "black",
-    fontFamily: "Nunito SemiBold",
-  },
-  resourceText: {
-    fontSize: 18,
-    fontFamily: "Nunito SemiBold",
-  },
-});

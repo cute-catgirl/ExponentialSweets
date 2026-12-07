@@ -3,13 +3,14 @@ import BuildingCard from "@/components/BuildingCard";
 import { buildings } from "@/data/Building";
 import { getResourceById } from "@/data/Resources";
 import { useGameState } from "@/gameState";
+import { styles } from "@/styling/Universal";
 import Lucide from "@react-native-vector-icons/lucide";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 const BuildingList = () => {
   const game = useGameState();
   return (
-    <View style={styles.list}>
+    <View style={[styles.list, styles.buildingList]}>
       {buildings.map((building, i) => (
         <View key={building.id}>
           {building.takes && (
@@ -28,26 +29,5 @@ const BuildingList = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  list: {
-    display: "flex",
-    flex: 1,
-    width: "90%",
-    gap: 0,
-    marginVertical: 20,
-  },
-  resourceTextContainer: {
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "center",
-    marginVertical: 5,
-    gap: 5,
-  },
-  resourceText: {
-    textAlign: "center",
-    fontFamily: "Nunito SemiBold",
-  },
-});
 
 export default BuildingList;
