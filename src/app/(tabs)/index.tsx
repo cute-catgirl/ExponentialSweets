@@ -1,6 +1,7 @@
 import BuildingList from "@/components/BuildingList";
 import { useGameState } from "@/gameState";
-import { StyleSheet, View } from "react-native";
+import { styles } from "@/styling/Universal";
+import { View } from "react-native";
 
 export default function Index() {
   const game = useGameState();
@@ -10,24 +11,3 @@ export default function Index() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  bigButton: {
-    backgroundColor: "blue",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 4,
-    width: "90%",
-    borderRadius: 16,
-    marginBottom: 8,
-  },
-  bigButtonText: {
-    color: "white",
-    fontSize: 48,
-  },
-});

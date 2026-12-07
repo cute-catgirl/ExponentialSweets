@@ -30,11 +30,15 @@ export default function RebirthCard() {
         </Text>
       </View>
       <Pressable
-        style={[styles.button, !canRebirth && styles.buttonDisabled]}
+          style={({ pressed }) => [
+          styles.button,
+          pressed && styles.buttonActive,
+          !canRebirth && styles.buttonDisabled,
+          ]}
         disabled={!canRebirth}
         onPress={() => game.rebirth(crystalsGained)}
       >
-        <Text style={styles.buttonText}>
+        <Text style={styles.buttonText} selectable={false}>
           Rebirth for +{crystalsGained} Sugar Crystals
         </Text>
       </Pressable>

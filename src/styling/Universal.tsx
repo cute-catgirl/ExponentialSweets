@@ -7,6 +7,9 @@ export const styles = StyleSheet.create({
     padding: 8,
     borderRadius: 16,
   },
+  buttonActive: {
+    backgroundColor: "#0000C0"
+  },
   buttonDisabled: {
     backgroundColor: "gray",
   },
@@ -17,6 +20,19 @@ export const styles = StyleSheet.create({
     color: "white",
     fontSize: 16,
     fontFamily: "Nunito SemiBold",
+  },
+  bigButton: {
+    backgroundColor: "blue",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 4,
+    width: "90%",
+    borderRadius: 16,
+    marginBottom: 8,
+  },
+  bigButtonText: {
+    color: "white",
+    fontSize: 48,
   },
   buyAmountCard: {
     flexDirection: "row",
@@ -64,6 +80,7 @@ export const styles = StyleSheet.create({
     textAlign: "center",
   },
   container: {
+    flex: 1,
     flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
@@ -107,8 +124,18 @@ export const styles = StyleSheet.create({
     marginVertical: 5,
     gap: 5,
   },
+  resTextContainerIcon: {
+    flexDirection: "row",
+  },
   resourceText: {
+    fontSize: 18,
     textAlign: "center",
+    fontFamily: "Nunito SemiBold",
+  },
+  sectionTitle: {
+    marginTop: 20, // extra space between the rebirth card and the upgrades
+    fontSize: 20,
+    color: "black",
     fontFamily: "Nunito SemiBold",
   },
 });
