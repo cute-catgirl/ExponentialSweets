@@ -11,13 +11,16 @@ export default function BuildingCard({ building }: { building: Building }) {
     <View style={[styles.card, { backgroundColor: building.color }]}>
       <Text style={styles.cardTitle}>{building.name}</Text>
       <View style={styles.progressBarContainer}>
-        <Text style={styles.resourceNum}>
-          {building.takes &&
-            building.takes?.amount +
-              " " +
-              getResourceById(building.takes?.resourceId)?.name}
-        </Text>
-        <Lucide name="arrow-right" />
+        {building.takes && (
+          <>
+            <Text style={styles.resourceNum}>
+              {building.takes.amount +
+                " " +
+                getResourceById(building.takes.resourceId)?.name}
+            </Text>
+            <Lucide name="arrow-right" />
+          </>
+        )}
         <ProgressBar
           style={{ flex: 1, backgroundColor: "lightblue" }}
           fillStyle={{ backgroundColor: "blue" }}

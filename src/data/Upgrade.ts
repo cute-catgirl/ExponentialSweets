@@ -1,19 +1,15 @@
-// interface for upgrade type data
 export interface UpgradeType {
   id: string;
   name: string;
   description: string;
   effect: () => string;
 }
-// list of upgrade tpyes
 export const upgradeTypes: UpgradeType[] = [
   {
     id: "reduceTime",
     name: "Reduce Conversion Time",
     description: "Reduce {building} conversion time by {amount}",
     effect: () => "TEST",
-
-    // reduces BUILDING convert time 5%
   },
   {
     id: "reduceCost",
@@ -27,14 +23,18 @@ export const upgradeTypes: UpgradeType[] = [
     description: "Increase {building} conversion output by {amount}",
     effect: () => "TEST",
   },
+  {
+    id: "unlockBuilding",
+    name: "Unlock Building",
+    description: "Unlock the {building}",
+    effect: () => "TEST",
+  },
 ];
 
-// get an upgrade type buy an id
 export function getUpgradeTypeById(id: string) {
   return upgradeTypes.find((upgradeType) => upgradeType.id === id);
 }
 
-// interface for upgrade data
 export interface Upgrade {
   id: string;
   buildingId: string;
@@ -50,7 +50,6 @@ export interface Upgrade {
   permanent: boolean;
 }
 
-// list of upgrades
 export const upgrades: Upgrade[] = [
   {
     id: "upgrade1",
@@ -129,6 +128,19 @@ export const permanentUpgrades: Upgrade[] = [
     },
     upgradeEffect: 0.25,
     maxOwned: 4,
+    permanent: true,
+  },
+  {
+    id: "unlock_syrup_pump",
+    buildingId: "syrup_pump",
+    upgradeTypeId: "unlockBuilding",
+    name: "Syrup Pump",
+    cost: {
+      resourceId: "sugar_crystals",
+      amount: 15,
+    },
+    upgradeEffect: 0,
+    maxOwned: 1,
     permanent: true,
   },
 ];

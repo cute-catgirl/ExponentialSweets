@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   sectionTitle: {
-    marginTop: 20, // extra space between the rebirth card and the upgrades
+    marginTop: 20,
     fontSize: 20,
     color: "black",
     fontFamily: "Nunito SemiBold",

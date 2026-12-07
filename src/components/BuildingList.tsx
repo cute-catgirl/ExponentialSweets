@@ -1,6 +1,6 @@
 "use client";
 import BuildingCard from "@/components/BuildingCard";
-import { buildings } from "@/data/Building";
+import { buildings, isBuildingUnlocked } from "@/data/Building";
 import { getResourceById } from "@/data/Resources";
 import { useGameState } from "@/gameState";
 import Lucide from "@react-native-vector-icons/lucide";
@@ -10,7 +10,9 @@ const BuildingList = () => {
   const game = useGameState();
   return (
     <View style={styles.list}>
-      {buildings.map((building, i) => (
+      {buildings
+        .filter((building) => isBuildingUnlocked(building, game.upgradesOwned))
+        .map((building, i) => (
         <View key={building.id}>
           {building.takes && (
             <View style={styles.resourceTextContainer}>

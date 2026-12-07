@@ -37,7 +37,6 @@ export default function UpgradeCard({
     .replaceAll("{building}", building?.name || "unknown")
     .replaceAll("{amount}", upgrade.upgradeEffect * 100 + "%");
 
-  // pay the cost and add the upgrade
   const handleBuy = () => {
     game.removeResource(upgrade.cost.resourceId, totalCost);
     game.addUpgrade(upgrade.id, count);

@@ -14,7 +14,6 @@ const UpgradeBuyOptions = ({
   curBuyCount,
   setNewBuyCount,
 }: UpgradeBuyOptionsProps) => {
-  // button click handlers
   const handleBuy1 = () => {
     setNewBuyCount(1);
   };
