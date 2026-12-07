@@ -22,17 +22,22 @@ export const styles = StyleSheet.create({
     fontFamily: "Nunito SemiBold",
   },
   bigButton: {
-    backgroundColor: "blue",
+    backgroundColor: "#f8c471", // light amber, like syrup
     alignItems: "center",
     justifyContent: "center",
     padding: 4,
     width: "90%",
     borderRadius: 16,
     marginBottom: 8,
+    boxShadow: "0px 1px 2px gray",
+  },
+  bigButtonActive: {
+    backgroundColor: "#e59b2a", // darker amber when pressed
   },
   bigButtonText: {
-    color: "white",
+    color: "#7b3f00", // caramel brown
     fontSize: 48,
+    fontFamily: "Nunito SemiBold",
   },
   buyAmountCard: {
     flexDirection: "row",

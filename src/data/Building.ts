@@ -7,6 +7,7 @@ export interface Building {
   name: string;
   color: string;
   baseTime: number; // milliseconds
+  unlockedBy?: string; // upgrade id; always unlocked if not set
   takes?: {
     resourceId: string;
     amount: number;
@@ -20,6 +21,14 @@ export interface Building {
 // get a building buy an id
 export function getBuildingById(id: string) {
   return buildings.find((building) => building.id === id);
+}
+
+// check if a building has been unlocked by its upgrade
+export function isBuildingUnlocked(
+  building: Building,
+  upgradesOwned: Record<string, number>,
+) {
+  return !building.unlockedBy || (upgradesOwned[building.unlockedBy] ?? 0) > 0;
 }
 
 export function getBuildingTimerMulti(buildingId: string) {
@@ -72,6 +81,17 @@ export function getBuildingOutputMulti(buildingId: string) {
 
 // list of buildings
 export const buildings: Building[] = [
+  {
+    id: "syrup_pump",
+    name: "Syrup Pump",
+    color: "gold",
+    baseTime: 4000,
+    unlockedBy: "unlock_syrup_pump",
+    gives: {
+      resourceId: "syrup",
+      amount: 1,
+    },
+  },
   {
     id: "boiler",
     name: "Boiler",

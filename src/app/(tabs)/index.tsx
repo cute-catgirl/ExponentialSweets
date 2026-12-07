@@ -17,12 +17,19 @@ export default function Index() {
         style={({ pressed }) => [
           styles.bigButton,
           styles.tapButton,
-          pressed && styles.buttonActive,
+          {
+            flex: 0,
+            flexShrink: 0,
+            height: Math.max(80, height * 0.16),
+            minHeight: 80,
+            paddingVertical: 4,
+          },
+          pressed && styles.bigButtonActive,
         ]}
         onPress={handleTap}
       >
         <Text
-          style={[styles.bigButtonText, { fontSize: Math.min(48, height * 0.07) }]}
+          style={[styles.bigButtonText, { fontSize: Math.min(36, height * 0.05) }]}
           selectable={false}
         >
           +1 Syrup

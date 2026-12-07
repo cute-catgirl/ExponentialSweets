@@ -11,7 +11,7 @@ export function getResourceById(id: string) {
 export const resources: Resource[] = [
   {
     id: "rock",
-    name: "Rock",
+    name: "Candy Rock",
   },
   {
     id: "syrup",

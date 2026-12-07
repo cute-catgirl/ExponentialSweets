@@ -21,7 +21,30 @@ export default function UpgradeCard({
   const remaining = upgrade.maxOwned ? upgrade.maxOwned - amountOwned : Infinity;
   const upgradeRate = 1.5; // speed at which the upgrade prices increase after purchase
   const funds = game.storedResources[upgrade.cost.resourceId] ?? 0;
-  const maxAffordable = Math.floor(Math.log(funds / upgrade.cost.amount) / Math.log(upgradeRate) - amountOwned + 1);
+
+  // price of the next upgrade when "owned" are already bought
+  const priceAt = (owned: number) =>
+    Math.ceil(upgrade.cost.amount * upgradeRate ** owned);
+
+  // total price of buying "amount" more, each one costing more than the last
+  const costOf = (amount: number) => {
+    let total = 0;
+    for (let i = 0; i < amount; i++) {
+      total += priceAt(amountOwned + i);
+    }
+    return total;
+  };
+
+  let maxAffordable = 0;
+  let spent = 0;
+  while (
+    maxAffordable < remaining &&
+    spent + priceAt(amountOwned + maxAffordable) <= funds
+  ) {
+    spent += priceAt(amountOwned + maxAffordable);
+    maxAffordable++;
+  }
+
   // -1 means "max"
   const count = Math.max(
     1,
@@ -30,7 +53,7 @@ export default function UpgradeCard({
       remaining,
     ),
   );
-  const totalCost = Math.ceil(upgrade.cost.amount*(upgradeRate**(amountOwned+count-1)));
+  const totalCost = costOf(count);
   const canBuy = !isMaxed && funds >= totalCost;
 
   const description = (
@@ -39,11 +62,10 @@ export default function UpgradeCard({
     .replaceAll("{building}", building?.name || "unknown")
     .replaceAll("{amount}", upgrade.upgradeEffect * 100 + "%");
 
-  // pay the cost, add the upgrade, and increase the cost
+  // pay the cost and add the upgrade (the price rises because amountOwned goes up)
   const handleBuy = () => {
     game.removeResource(upgrade.cost.resourceId, totalCost);
     game.addUpgrade(upgrade.id, count);
-    upgrade.cost.amount=Math.ceil(upgrade.cost.amount*(upgradeRate**amountOwned));
   };
 
   return (

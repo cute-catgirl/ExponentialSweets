@@ -1,4 +1,4 @@
-import { candyPerCrystal } from "@/data/Rebirth";
+import { getRebirthCost } from "@/data/Rebirth";
 import { useGameState } from "@/gameState";
 import { styles } from "@/styling/Universal";
 import { Pressable, Text, View } from "react-native";
@@ -7,9 +7,10 @@ import ProgressBar from "./ProgressBar";
 export default function RebirthCard() {
   const game = useGameState();
 
-  const candy = game.storedResources["rock"] ?? 0;
-  // 1 sugar crystal for every 1000 candy
-  const crystalsGained = Math.floor(candy / candyPerCrystal);
+  const rockMade = game.totalMade["rock"] ?? 0;
+  const rebirthCost = getRebirthCost(game.rebirthCount);
+  // 1 sugar crystal for every rebirthCost rock made since the last rebirth
+  const crystalsGained = Math.floor(rockMade / rebirthCost);
   const canRebirth = crystalsGained > 0;
 
   return (
@@ -22,11 +23,11 @@ export default function RebirthCard() {
         <ProgressBar
           style={{ flex: 1, backgroundColor: "lightblue" }}
           fillStyle={{ backgroundColor: "blue" }}
-          value={Math.min(candy, candyPerCrystal)}
-          max={candyPerCrystal}
+          value={Math.min(rockMade, rebirthCost)}
+          max={rebirthCost}
         />
         <Text style={styles.cardText}>
-          {Math.floor(candy)} / {candyPerCrystal} Rock
+          {Math.floor(rockMade)} / {rebirthCost} Candy Rock made
         </Text>
       </View>
       <Pressable

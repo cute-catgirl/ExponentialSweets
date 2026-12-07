@@ -3,6 +3,7 @@ import {
   getBuildingCostMulti,
   getBuildingOutputMulti,
   getBuildingTimerMulti,
+  isBuildingUnlocked,
 } from "./data/Building";
 import { useGameState } from "./gameState";
 
@@ -52,6 +53,10 @@ function gameLoop(delta: number) {
   // Process each building
   for (const building of buildings) {
     const game = useGameState.getState(); // read the latest state for each building
+    // Skip buildings that haven't been unlocked yet
+    if (!isBuildingUnlocked(building, game.upgradesOwned)) {
+      continue;
+    }
     // Don't increase the timer if we don't have enough resources
     if (building.takes) {
       if (
