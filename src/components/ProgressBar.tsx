@@ -14,7 +14,8 @@ export default function ProgressBar({
   style,
   fillStyle,
 }: ProgressBarProps) {
-  const fillPercentage = (value / max) * 100;
+  const fillPercentage =
+    max > 0 ? Math.min(Math.max((value || 0) / max, 0), 1) * 100 : 0;
   return (
     <View style={[styles.progressBar, style]}>
       <View

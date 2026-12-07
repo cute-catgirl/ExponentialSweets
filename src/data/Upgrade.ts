@@ -2,32 +2,27 @@ export interface UpgradeType {
   id: string;
   name: string;
   description: string;
-  effect: () => string;
 }
 export const upgradeTypes: UpgradeType[] = [
   {
     id: "reduceTime",
     name: "Reduce Conversion Time",
     description: "Reduce {building} conversion time by {amount}",
-    effect: () => "TEST",
   },
   {
     id: "reduceCost",
     name: "Reduce Conversion Cost",
     description: "Reduce {building} conversion cost by {amount}",
-    effect: () => "TEST",
   },
   {
     id: "increaseOutput",
     name: "Increase Conversion Output",
     description: "Increase {building} conversion output by {amount}",
-    effect: () => "TEST",
   },
   {
     id: "unlockBuilding",
     name: "Unlock Building",
     description: "Unlock the {building}",
-    effect: () => "TEST",
   },
 ];
 

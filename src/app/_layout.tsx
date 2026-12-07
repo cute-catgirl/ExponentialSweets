@@ -16,7 +16,7 @@ export default function RootLayout() {
     return () => {
       stopGameLoop();
     };
-  });
+  }, []);
   return (
     <Stack>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
