@@ -5,7 +5,6 @@ interface GameState {
   upgradesOwned: Record<string, number>;
   storedResources: Record<string, number>;
   buildingTimers: Record<string, number>;
-  buildingLevels: Record<string, number>;
   totalMade: Record<string, number>;
   rebirthCount: number;
   addResource: (resourceId: string, amount: number) => void;
@@ -18,21 +17,14 @@ interface GameState {
 export const useGameState = create<GameState>()((set) => ({
   upgradesOwned: {},
   storedResources: {
-    syrup: 30,
+    syrup: 100,
     boiling_syrup: 0,
     pulled_sugar: 0,
     lettered_roll: 0,
-    rock: 60,
+    rock: 5000,
     sugar_crystals: 0,
   },
   buildingTimers: {},
-  buildingLevels: {
-    syrup_pump: 1,
-    boiler: 1,
-    puller: 1,
-    letterer: 1,
-    spaghettifier: 1,
-  },
   totalMade: {},
   rebirthCount: 0,
   addResource: (resourceId: string, amount: number) =>
@@ -79,7 +71,11 @@ export const useGameState = create<GameState>()((set) => ({
       totalMade: {},
       rebirthCount: state.rebirthCount + 1,
       storedResources: {
-        syrup: 30,
+        syrup: 0,
+        boiling_syrup: 0,
+        pulled_sugar: 0,
+        lettered_roll: 0,
+        rock: 0,
         sugar_crystals:
           (state.storedResources["sugar_crystals"] ?? 0) + currencyGained,
       },

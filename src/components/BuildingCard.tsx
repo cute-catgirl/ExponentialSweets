@@ -1,4 +1,9 @@
-import { Building } from "@/data/Building";
+import {
+  Building,
+  getBuildingCostMulti,
+  getBuildingOutputMulti,
+  getBuildingTimerMulti,
+} from "@/data/Building";
 import { getResourceById } from "@/data/Resources";
 import { useGameState } from "@/gameState";
 import { Lucide } from "@react-native-vector-icons/lucide";
@@ -7,6 +12,14 @@ import ProgressBar from "./ProgressBar";
 
 export default function BuildingCard({ building }: { building: Building }) {
   const game = useGameState();
+  const effectiveGivesAmount = (
+    building.gives.amount * getBuildingOutputMulti(building.id)
+  ).toFixed(2);
+  const effectiveTakesAmount = (
+    building.takes
+      ? building.takes.amount * getBuildingCostMulti(building.id)
+      : 0
+  ).toFixed(2);
   return (
     <View style={[styles.card, { backgroundColor: building.color }]}>
       <Text style={styles.cardTitle}>{building.name}</Text>
@@ -14,7 +27,7 @@ export default function BuildingCard({ building }: { building: Building }) {
         {building.takes && (
           <>
             <Text style={styles.resourceNum}>
-              {building.takes.amount +
+              {effectiveTakesAmount +
                 " " +
                 getResourceById(building.takes.resourceId)?.name}
             </Text>
@@ -25,11 +38,11 @@ export default function BuildingCard({ building }: { building: Building }) {
           style={{ flex: 1, backgroundColor: "lightblue" }}
           fillStyle={{ backgroundColor: "blue" }}
           value={game.buildingTimers[building.id]}
-          max={building.baseTime}
+          max={building.baseTime * getBuildingTimerMulti(building.id)}
         />
         <Lucide name="arrow-right" />
         <Text style={styles.resourceNum}>
-          {building.gives.amount +
+          {effectiveGivesAmount +
             " " +
             getResourceById(building.gives.resourceId)?.name}
         </Text>

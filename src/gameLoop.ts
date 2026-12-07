@@ -1,4 +1,10 @@
-import { buildings, isBuildingUnlocked } from "./data/Building";
+import {
+  buildings,
+  getBuildingCostMulti,
+  getBuildingOutputMulti,
+  getBuildingTimerMulti,
+  isBuildingUnlocked,
+} from "./data/Building";
 import { useGameState } from "./gameState";
 
 let previous: number;
@@ -34,7 +40,7 @@ function gameLoop(delta: number) {
     if (building.takes) {
       if (
         (game.storedResources[building.takes.resourceId] ?? 0) <
-        building.takes.amount
+        building.takes.amount * getBuildingCostMulti(building.id)
       ) {
         continue;
       }
@@ -43,15 +49,25 @@ function gameLoop(delta: number) {
       building.id,
       (game.buildingTimers[building.id] || 0) + deltaMs,
     );
-    if (game.buildingTimers[building.id] >= building.baseTime) {
+    if (
+      game.buildingTimers[building.id] >=
+      building.baseTime * getBuildingTimerMulti(building.id)
+    ) {
       if (building.takes) {
-        game.removeResource(building.takes.resourceId, building.takes.amount);
+        game.removeResource(
+          building.takes.resourceId,
+          building.takes.amount * getBuildingCostMulti(building.id),
+        );
       }
-      game.addResource(building.gives.resourceId, building.gives.amount);
+      game.addResource(
+        building.gives.resourceId,
+        building.gives.amount * getBuildingOutputMulti(building.id),
+      );
       // subtract instead of setting to 0 so no time is lost
       game.setBuildingTimer(
         building.id,
-        game.buildingTimers[building.id] - building.baseTime,
+        game.buildingTimers[building.id] -
+          building.baseTime * getBuildingTimerMulti(building.id),
       );
     }
   }

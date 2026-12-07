@@ -17,7 +17,9 @@ export default function UpgradeCard({
   const building = getBuildingById(upgrade.buildingId);
   const amountOwned = game.upgradesOwned[upgrade.id] ?? 0;
   const isMaxed = upgrade.maxOwned ? amountOwned >= upgrade.maxOwned : false;
-  const remaining = upgrade.maxOwned ? upgrade.maxOwned - amountOwned : Infinity;
+  const remaining = upgrade.maxOwned
+    ? upgrade.maxOwned - amountOwned
+    : Infinity;
   const funds = game.storedResources[upgrade.cost.resourceId] ?? 0;
   const maxAffordable = Math.floor(funds / upgrade.cost.amount);
   // -1 means "max"

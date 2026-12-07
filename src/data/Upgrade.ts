@@ -144,3 +144,8 @@ export const permanentUpgrades: Upgrade[] = [
     permanent: true,
   },
 ];
+
+// get an upgrade by an id
+export function getUpgradeById(id: string) {
+  return upgrades.find((upgrade) => upgrade.id === id);
+}

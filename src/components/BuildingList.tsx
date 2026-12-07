@@ -18,7 +18,7 @@ const BuildingList = () => {
             <View style={styles.resourceTextContainer}>
               {i > 0 && <Lucide name="arrow-down" size={20} />}
               <Text style={styles.resourceText}>
-                {game.storedResources[building.takes.resourceId]}{" "}
+                {game.storedResources[building.takes.resourceId].toFixed(2)}{" "}
                 {getResourceById(building.takes.resourceId)?.name}
               </Text>
               <Lucide name="arrow-down" size={20} />
