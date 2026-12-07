@@ -25,10 +25,9 @@ export const styles = StyleSheet.create({
     backgroundColor: "#f8c471", // light amber, like syrup
     alignItems: "center",
     justifyContent: "center",
-    padding: 4,
+    padding: 8,
     width: "90%",
     borderRadius: 16,
-    marginBottom: 8,
     boxShadow: "0px 1px 2px gray",
   },
   bigButtonActive: {

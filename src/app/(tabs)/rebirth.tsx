@@ -4,12 +4,12 @@ import { permanentUpgrades } from "@/data/Upgrade";
 import { useGameState } from "@/gameState";
 import { styles } from "@/styling/Universal";
 import { Lucide } from "@react-native-vector-icons/lucide";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function Rebirth() {
   const game = useGameState();
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView style={rebirthStyles.scrollView} contentContainerStyle={rebirthStyles.content}>
       <View style={styles.list}>
         <View style={[styles.resourceTextContainer, styles.resTextContainerIcon]}>
           <Lucide name="gem" size={20} />
@@ -26,3 +26,15 @@ export default function Rebirth() {
     </ScrollView>
   );
 }
+
+const rebirthStyles = StyleSheet.create({
+  scrollView: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "flex-start",
+    paddingBottom: 24,
+  },
+});
