@@ -1,7 +1,7 @@
 import BuildingList from "@/components/BuildingList";
 import { useGameState } from "@/gameState";
 import { styles } from "@/styling/Universal";
-import { View } from "react-native";
+import { Pressable, ScrollView, Text } from "react-native";
 
 export default function Index() {
   const game = useGameState();
@@ -12,8 +12,13 @@ export default function Index() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Pressable style={styles.bigButton} onPress={handleTap}>
-        <Text style={styles.bigButtonText}>+1 Syrup</Text>
+      <Pressable 
+        style={({ pressed }) => [
+          styles.bigButton,
+          pressed && styles.buttonActive,
+        ]}
+       onPress={handleTap}>
+        <Text style={styles.bigButtonText} selectable={false}>+1 Syrup</Text>
       </Pressable>
       <BuildingList />
     </ScrollView>
