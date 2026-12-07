@@ -124,6 +124,78 @@ export const upgrades: Upgrade[] = [
     upgradeEffect: 0.05,
     permanent: false,
   },
+  {
+    id: "upgrade7",
+    buildingId: "letterer",
+    upgradeTypeId: "reduceTime",
+    name: "Hotter Flames",
+    cost: {
+      resourceId: "rock",
+      amount: 10,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade8",
+    buildingId: "letterer",
+    upgradeTypeId: "reduceCost",
+    name: "Spill Catcher",
+    cost: {
+      resourceId: "rock",
+      amount: 100,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade9",
+    buildingId: "letterer",
+    upgradeTypeId: "increaseOutput",
+    name: "Anti-Stick Spray",
+    cost: {
+      resourceId: "rock",
+      amount: 1000,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade10",
+    buildingId: "spaghettifier",
+    upgradeTypeId: "reduceTime",
+    name: "Hotter Flames",
+    cost: {
+      resourceId: "rock",
+      amount: 10,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade11",
+    buildingId: "spaghettifier",
+    upgradeTypeId: "reduceCost",
+    name: "Spill Catcher",
+    cost: {
+      resourceId: "rock",
+      amount: 100,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
+  {
+    id: "upgrade12",
+    buildingId: "spaghettifier",
+    upgradeTypeId: "increaseOutput",
+    name: "Anti-Stick Spray",
+    cost: {
+      resourceId: "rock",
+      amount: 1000,
+    },
+    upgradeEffect: 0.05,
+    permanent: false,
+  },
 ];
 
 export const permanentUpgrades: Upgrade[] = [
