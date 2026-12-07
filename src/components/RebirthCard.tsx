@@ -6,7 +6,7 @@ import ProgressBar from "./ProgressBar";
 export default function RebirthCard() {
   const game = useGameState();
 
-  const candy = game.storedResources["candy"] ?? 0;
+  const candy = game.storedResources["rock"] ?? 0;
   // 1 sugar crystal for every 1000 candy
   const crystalsGained = Math.floor(candy / candyPerCrystal);
   const canRebirth = crystalsGained > 0;

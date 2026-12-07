@@ -57,7 +57,11 @@ export const useGameState = create<GameState>()((set) => ({
       upgradesOwned: {},
       buildingTimers: {},
       storedResources: {
-        syrup: 30,
+        syrup: 0,
+        boiling_syrup: 0,
+        pulled_sugar: 0,
+        lettered_roll: 0,
+        rock: 0,
         sugar_crystals:
           (state.storedResources["sugar_crystals"] ?? 0) + currencyGained,
       },

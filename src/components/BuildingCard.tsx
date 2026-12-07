@@ -1,5 +1,6 @@
 import {
   Building,
+  getBuildingCostMulti,
   getBuildingOutputMulti,
   getBuildingTimerMulti,
 } from "@/data/Building";
@@ -14,13 +15,18 @@ export default function BuildingCard({ building }: { building: Building }) {
   const effectiveGivesAmount = (
     building.gives.amount * getBuildingOutputMulti(building.id)
   ).toFixed(2);
+  const effectiveTakesAmount = (
+    building.takes
+      ? building.takes.amount * getBuildingCostMulti(building.id)
+      : 0
+  ).toFixed(2);
   return (
     <View style={[styles.card, { backgroundColor: building.color }]}>
       <Text style={styles.cardTitle}>{building.name}</Text>
       <View style={styles.progressBarContainer}>
         <Text style={styles.resourceNum}>
           {building.takes &&
-            building.takes?.amount +
+            effectiveTakesAmount +
               " " +
               getResourceById(building.takes?.resourceId)?.name}
         </Text>

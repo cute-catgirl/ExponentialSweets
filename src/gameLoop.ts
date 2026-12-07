@@ -1,5 +1,6 @@
 import {
   buildings,
+  getBuildingCostMulti,
   getBuildingOutputMulti,
   getBuildingTimerMulti,
 } from "./data/Building";
@@ -41,7 +42,7 @@ function gameLoop(delta: number) {
     if (building.takes) {
       if (
         (game.storedResources[building.takes.resourceId] ?? 0) <
-        building.takes.amount
+        building.takes.amount * getBuildingCostMulti(building.id)
       ) {
         continue;
       }
@@ -58,7 +59,10 @@ function gameLoop(delta: number) {
     ) {
       // Remove resources the building takes
       if (building.takes) {
-        game.removeResource(building.takes.resourceId, building.takes.amount);
+        game.removeResource(
+          building.takes.resourceId,
+          building.takes.amount * getBuildingCostMulti(building.id),
+        );
       }
       // Add resources the building gives
       game.addResource(

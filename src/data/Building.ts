@@ -1,5 +1,5 @@
 import { useGameState } from "@/gameState";
-import { upgrades } from "./Upgrade";
+import { permanentUpgrades, upgrades } from "./Upgrade";
 
 // interface for building data
 export interface Building {
@@ -25,7 +25,7 @@ export function getBuildingById(id: string) {
 export function getBuildingTimerMulti(buildingId: string) {
   const game = useGameState.getState();
   let timeMulti = 1;
-  for (const upgrade of upgrades) {
+  for (const upgrade of [...upgrades, ...permanentUpgrades]) {
     if (
       upgrade.buildingId == buildingId &&
       upgrade.upgradeTypeId == "reduceTime" &&
@@ -38,10 +38,26 @@ export function getBuildingTimerMulti(buildingId: string) {
   return timeMulti;
 }
 
+export function getBuildingCostMulti(buildingId: string) {
+  const game = useGameState.getState();
+  let costMulti = 1;
+  for (const upgrade of [...upgrades, ...permanentUpgrades]) {
+    if (
+      upgrade.buildingId == buildingId &&
+      upgrade.upgradeTypeId == "reduceCost" &&
+      game.upgradesOwned[upgrade.id] > 0
+    ) {
+      costMulti *=
+        (1 - upgrade.upgradeEffect) ** game.upgradesOwned[upgrade.id];
+    }
+  }
+  return costMulti;
+}
+
 export function getBuildingOutputMulti(buildingId: string) {
   const game = useGameState.getState();
   let outputMulti = 1;
-  for (const upgrade of upgrades) {
+  for (const upgrade of [...upgrades, ...permanentUpgrades]) {
     if (
       upgrade.buildingId == buildingId &&
       upgrade.upgradeTypeId == "increaseOutput" &&
