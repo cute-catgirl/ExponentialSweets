@@ -17,11 +17,11 @@ interface GameState {
 export const useGameState = create<GameState>()((set) => ({
   upgradesOwned: {},
   storedResources: {
-    syrup: 100,
+    syrup: 30,
     boiling_syrup: 0,
     pulled_sugar: 0,
     lettered_roll: 0,
-    rock: 5000,
+    rock: 60,
     sugar_crystals: 0,
   },
   buildingTimers: {},
