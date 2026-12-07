@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
   },
   buttonActive: {
-    backgroundColor: "#0000C0"
+    backgroundColor: "#0000C0",
   },
   buttonDisabled: {
     backgroundColor: "gray",
