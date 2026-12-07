@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { styles } from "@/styling/Universal";
+import { Pressable, Text, View } from "react-native";
 
 interface BuyCountButtonProps {
   countLabel: String;
@@ -69,30 +70,5 @@ const UpgradeBuyOptions = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  buyAmountCard: {
-    flexDirection: "row",
-    padding: 2,
-    gap: 2,
-    marginRight: 8,
-  },
-  buyAmountButton: {
-    margin: 2,
-    padding: 8,
-    width: 44,
-    backgroundColor: "#cccccc",
-    borderRadius: 8,
-    aspectRatio: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  buttonSelected: {
-    backgroundColor: "#7d97ff",
-  },
-  centerText: {
-    textAlign: "center",
-  },
-});
 
 export default UpgradeBuyOptions;

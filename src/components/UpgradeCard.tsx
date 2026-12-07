@@ -2,7 +2,8 @@ import { getBuildingById } from "@/data/Building";
 import { getResourceById } from "@/data/Resources";
 import { getUpgradeTypeById, Upgrade } from "@/data/Upgrade";
 import { useGameState } from "@/gameState";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { styles } from "@/styling/Universal";
+import { Pressable, Text, View } from "react-native";
 import ProgressBar from "./ProgressBar";
 
 export default function UpgradeCard({
@@ -82,49 +83,3 @@ export default function UpgradeCard({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    padding: 8,
-    width: "100%",
-    borderRadius: 16,
-    backgroundColor: "lightblue",
-    boxShadow: "0px 1px 2px gray",
-    gap: 4,
-  },
-  cardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  cardTitle: {
-    fontSize: 24,
-    color: "black",
-    fontFamily: "Nunito SemiBold",
-  },
-  cardText: {
-    fontSize: 12,
-    color: "black",
-    fontFamily: "Nunito",
-  },
-  progressBarContainer: {
-    flexDirection: "row",
-    gap: 8,
-    alignItems: "center",
-    minHeight: 30,
-  },
-  button: {
-    backgroundColor: "blue",
-    alignItems: "center",
-    padding: 8,
-    borderRadius: 16,
-  },
-  buttonDisabled: {
-    backgroundColor: "gray",
-  },
-  buttonText: {
-    color: "white",
-    fontSize: 16,
-    fontFamily: "Nunito SemiBold",
-  },
-});

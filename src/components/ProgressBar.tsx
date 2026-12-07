@@ -1,4 +1,5 @@
-import { StyleSheet, View, ViewStyle } from "react-native";
+import { styles } from "@/styling/Universal";
+import { View, ViewStyle } from "react-native";
 
 interface ProgressBarProps {
   value: number;
@@ -26,16 +27,3 @@ export default function ProgressBar({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  progressBar: {
-    height: 20,
-    backgroundColor: "gray",
-    borderRadius: 9999,
-    overflow: "hidden",
-  },
-  progressBarFill: {
-    height: "100%",
-    backgroundColor: "black",
-  },
-});

@@ -1,6 +1,7 @@
 import { candyPerCrystal } from "@/data/Rebirth";
 import { useGameState } from "@/gameState";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { styles } from "@/styling/Universal";
+import { Pressable, Text, View } from "react-native";
 import ProgressBar from "./ProgressBar";
 
 export default function RebirthCard() {
@@ -12,7 +13,7 @@ export default function RebirthCard() {
   const canRebirth = crystalsGained > 0;
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, styles.rebirthCard]}>
       <Text style={styles.cardTitle}>Rebirth</Text>
       <Text style={styles.cardText}>
         Reset your progress to get Sugar Crystals for permanent upgrades.
@@ -40,44 +41,3 @@ export default function RebirthCard() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    padding: 8,
-    width: "100%",
-    borderRadius: 16,
-    backgroundColor: "lightgreen",
-    boxShadow: "0px 1px 2px gray",
-    gap: 4,
-  },
-  cardTitle: {
-    fontSize: 24,
-    color: "black",
-    fontFamily: "Nunito SemiBold",
-  },
-  cardText: {
-    fontSize: 12,
-    color: "black",
-    fontFamily: "Nunito",
-  },
-  progressBarContainer: {
-    flexDirection: "row",
-    gap: 8,
-    alignItems: "center",
-    minHeight: 30,
-  },
-  button: {
-    backgroundColor: "blue",
-    alignItems: "center",
-    padding: 8,
-    borderRadius: 16,
-  },
-  buttonDisabled: {
-    backgroundColor: "gray",
-  },
-  buttonText: {
-    color: "white",
-    fontSize: 16,
-    fontFamily: "Nunito SemiBold",
-  },
-});
