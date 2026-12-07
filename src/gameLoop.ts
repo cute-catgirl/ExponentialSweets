@@ -32,8 +32,9 @@ function tick(timestamp: number) {
 // delta is the time since the previous tick, in seconds
 function gameLoop(delta: number) {
   const deltaMs = delta * 1000;
-  const game = useGameState.getState();
   for (const building of buildings) {
+    // read the latest state for each building
+    const game = useGameState.getState();
     if (!isBuildingUnlocked(building, game.upgradesOwned)) {
       continue;
     }
@@ -45,13 +46,10 @@ function gameLoop(delta: number) {
         continue;
       }
     }
-    game.setBuildingTimer(
-      building.id,
-      (game.buildingTimers[building.id] || 0) + deltaMs,
-    );
+    const timer = (game.buildingTimers[building.id] || 0) + deltaMs;
+    game.setBuildingTimer(building.id, timer);
     if (
-      game.buildingTimers[building.id] >=
-      building.baseTime * getBuildingTimerMulti(building.id)
+      timer >= building.baseTime * getBuildingTimerMulti(building.id)
     ) {
       if (building.takes) {
         game.removeResource(
@@ -66,8 +64,7 @@ function gameLoop(delta: number) {
       // subtract instead of setting to 0 so no time is lost
       game.setBuildingTimer(
         building.id,
-        game.buildingTimers[building.id] -
-          building.baseTime * getBuildingTimerMulti(building.id),
+        timer - building.baseTime * getBuildingTimerMulti(building.id),
       );
     }
   }
