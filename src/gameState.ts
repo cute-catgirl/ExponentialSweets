@@ -4,7 +4,6 @@ interface GameState {
   upgradesOwned: Record<string, number>;
   storedResources: Record<string, number>;
   buildingTimers: Record<string, number>;
-  buildingLevels: Record<string, number>;
   addResource: (resourceId: string, amount: number) => void;
   removeResource: (resourceId: string, amount: number) => void;
   setBuildingTimer: (buildingId: string, amount: number) => void;
@@ -15,20 +14,14 @@ interface GameState {
 export const useGameState = create<GameState>()((set) => ({
   upgradesOwned: {}, // e.g. {upgradeName: 3}
   storedResources: {
-    syrup: 30,
+    syrup: 100,
     boiling_syrup: 0,
     pulled_sugar: 0,
     lettered_roll: 0,
-    rock: 60,
+    rock: 5000,
     sugar_crystals: 0,
   }, // e.g. {syrup: 30}
   buildingTimers: {}, // e.g. {boiler: 1500}
-  buildingLevels: {
-    boiler: 1,
-    puller: 1,
-    letterer: 1,
-    spaghettifier: 1,
-  },
   permanentUpgradesOwned: {}, // e.g. {permanent1: 2}, kept after rebirth
   addResource: (resourceId: string, amount: number) =>
     set((state) => ({
@@ -64,7 +57,11 @@ export const useGameState = create<GameState>()((set) => ({
       upgradesOwned: {},
       buildingTimers: {},
       storedResources: {
-        syrup: 30,
+        syrup: 0,
+        boiling_syrup: 0,
+        pulled_sugar: 0,
+        lettered_roll: 0,
+        rock: 0,
         sugar_crystals:
           (state.storedResources["sugar_crystals"] ?? 0) + currencyGained,
       },
