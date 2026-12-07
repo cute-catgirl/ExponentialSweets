@@ -35,9 +35,9 @@ function tick(timestamp: number) {
 // This will run every tick; delta is the amount of time since the previous tick, in seconds
 function gameLoop(delta: number) {
   const deltaMs = delta * 1000; // delta in milliseconds
-  const game = useGameState.getState(); // access the game state
   // Process each building
   for (const building of buildings) {
+    const game = useGameState.getState(); // read the latest state for each building
     // Don't increase the timer if we don't have enough resources
     if (building.takes) {
       if (
@@ -48,14 +48,11 @@ function gameLoop(delta: number) {
       }
     }
     // Increase the building timer
-    game.setBuildingTimer(
-      building.id,
-      (game.buildingTimers[building.id] || 0) + deltaMs,
-    );
+    const timer = (game.buildingTimers[building.id] || 0) + deltaMs;
+    game.setBuildingTimer(building.id, timer);
     // If the timer is higher than the time interval of the building...
     if (
-      game.buildingTimers[building.id] >=
-      building.baseTime * getBuildingTimerMulti(building.id)
+      timer >= building.baseTime * getBuildingTimerMulti(building.id)
     ) {
       // Remove resources the building takes
       if (building.takes) {
@@ -73,8 +70,7 @@ function gameLoop(delta: number) {
       // (we subtract instead of setting to 0 to guarantee no time is lost)
       game.setBuildingTimer(
         building.id,
-        game.buildingTimers[building.id] -
-          building.baseTime * getBuildingTimerMulti(building.id),
+        timer - building.baseTime * getBuildingTimerMulti(building.id),
       );
     }
   }
